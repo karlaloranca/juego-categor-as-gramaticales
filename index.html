@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIVIA: CATEGORÍAS GRAMATICALES — Karla Loranca, 2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Tone.js & @tonejs/midi -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="https://unpkg.com/@tonejs/midi@2.0.28/build/Midi.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg-primary: #eef4ff;
+      --bg-secondary: #dbeafe;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-primary: #1d4ed8;
+      --accent-primary-hover: #1e40af;
+      --accent-secondary: #d97706;
+      --accent-secondary-soft: #fef3c7;
+      --border-color: #cbd5e1;
+      --progress-track: #e2e8f0;
+      --progress-fill: linear-gradient(90deg, #1d4ed8, #d97706);
+      --badge-bg: #eff6ff;
+      --badge-text: #1e40af;
+      --shadow-card: 0 12px 30px -8px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(29, 78, 216, 0.08);
+      --glow-active: 0 0 0 3px #ffffff, 0 0 0 6px #d97706, 0 12px 24px -4px rgba(217, 119, 6, 0.35);
+    }
+
+    body[data-theme="creativo"] {
+      --bg-primary: #faf5ff;
+      --bg-secondary: #f3e8ff;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #fdf4ff;
+      --text-primary: #2e1065;
+      --text-secondary: #6b21a8;
+      --accent-primary: #7e22ce;
+      --accent-primary-hover: #6b21a8;
+      --accent-secondary: #06b6d4;
+      --accent-secondary-soft: #cffafe;
+      --border-color: #e9d5ff;
+      --progress-track: #f3e8ff;
+      --progress-fill: linear-gradient(90deg, #ec4899, #7e22ce, #06b6d4);
+      --badge-bg: #fce7f3;
+      --badge-text: #be185d;
+      --shadow-card: 0 12px 30px -8px rgba(126, 34, 206, 0.15), 0 4px 12px -4px rgba(236, 72, 153, 0.12);
+      --glow-active: 0 0 0 3px #ffffff, 0 0 0 6px #06b6d4, 0 12px 24px -4px rgba(236, 72, 153, 0.35);
+    }
+
+    body[data-theme="minimalista"] {
+      --bg-primary: #f5f2eb;
+      --bg-secondary: #e7e1d5;
+      --bg-surface: #fffdf9;
+      --bg-surface-alt: #f0ece1;
+      --text-primary: #1f2933;
+      --text-secondary: #4b5563;
+      --accent-primary: #2d6a4f;
+      --accent-primary-hover: #1b4332;
+      --accent-secondary: #374151;
+      --accent-secondary-soft: #e5e7eb;
+      --border-color: #d6cfc2;
+      --progress-track: #e2ddd2;
+      --progress-fill: linear-gradient(90deg, #2d6a4f, #40916c);
+      --badge-bg: #e6f0ec;
+      --badge-text: #1b4332;
+      --shadow-card: 0 10px 25px -8px rgba(31, 41, 51, 0.1), 0 4px 10px -4px rgba(45, 106, 79, 0.08);
+      --glow-active: 0 0 0 3px #fffdf9, 0 0 0 6px #2d6a4f, 0 12px 22px -4px rgba(45, 106, 79, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, var(--bg-secondary), var(--bg-primary) 55%, var(--bg-primary));
+      color: var(--text-primary);
+      min-height: 100vh;
+      margin: 0;
+      transition: background 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .themed-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .themed-card-alt {
+      background-color: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-color);
+    }
+
+    .btn-primary-theme {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary-theme:hover:not(:disabled) {
+      background-color: var(--accent-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-primary-theme:active:not(:disabled) {
+      transform: translateY(0px);
+    }
+
+    .btn-secondary-theme {
+      background-color: var(--accent-secondary);
+      color: #ffffff;
+      transition: transform 0.18s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-secondary-theme:hover:not(:disabled) {
+      opacity: 0.92;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.18);
+    }
+
+    .theme-badge {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-track-theme {
+      background-color: var(--progress-track);
+    }
+
+    .progress-fill-theme {
+      background: var(--progress-fill);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Floating linguistic background glyphs */
+    .linguistic-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .glyph-float {
+      position: absolute;
+      font-family: 'Fredoka', serif;
+      font-weight: 700;
+      color: var(--accent-primary);
+      opacity: 0.085;
+      user-select: none;
+      animation: floatGlyph 14s ease-in-out infinite;
+    }
+
+    @keyframes floatGlyph {
+      0%, 100% {
+        transform: translateY(0px) rotate(var(--rot, 0deg));
+      }
+      50% {
+        transform: translateY(-18px) rotate(calc(var(--rot, 0deg) + 8deg));
+      }
+    }
+
+    @keyframes screenEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .screen-enter {
+      animation: screenEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes activePulse {
+      0%, 100% {
+        box-shadow: var(--glow-active);
+      }
+      50% {
+        box-shadow: 0 0 0 3px #ffffff, 0 0 0 7px var(--accent-secondary), 0 16px 28px -4px rgba(0, 0, 0, 0.22);
+      }
+    }
+
+    .player-active-card {
+      animation: activePulse 2.2s ease-in-out infinite;
+      transform: translateY(-3px) scale(1.015);
+    }
+
+    .option-btn {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      color: var(--text-primary);
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      background-color: var(--bg-surface-alt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.12);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent-primary);
+      background-color: var(--badge-bg);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .option-btn.correct-highlight {
+      border-color: #16a34a !important;
+      background-color: #dcfce7 !important;
+      color: #14532d !important;
+    }
+
+    .option-btn.wrong-highlight {
+      border-color: #dc2626 !important;
+      background-color: #fee2e2 !important;
+      color: #7f1d1d !important;
+    }
+
+    .swal2-popup {
+      background: var(--bg-surface) !important;
+      color: var(--text-primary) !important;
+      border: 2px solid var(--border-color) !important;
+      border-radius: 1.5rem !important;
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+    }
+
+    .swal2-title {
+      color: var(--text-primary) !important;
+      font-family: 'Fredoka', sans-serif !important;
+    }
+
+    .swal2-html-container {
+      color: var(--text-secondary) !important;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body data-theme="academico">
+  <!-- Fondo animado con símbolos lingüísticos y gramaticales -->
+  <div id="linguistic-bg" class="linguistic-bg" aria-hidden="true"></div>
+
+  <!-- Contenedor principal -->
+  <div id="app" class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- 1. PANTALLA DE INICIO                                                 -->
+    <!-- ===================================================================== -->
+    <section id="screen-home" class="screen-enter flex-1 flex flex-col items-center justify-center px-4 py-10">
+      <div class="w-full max-w-4xl">
+        <!-- Barra superior rápida de audio y partida guardada -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div id="resume-banner-container"></div>
+          <div class="ml-auto flex items-center gap-2">
+            <button id="home-sound-toggle" onclick="AudioEngine.toggleMute()" class="themed-card px-3.5 py-2 rounded-full text-sm font-semibold flex items-center gap-2 cursor-pointer hover:scale-105 transition">
+              <i id="home-sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+              <span id="home-sound-label">Sonido: Activo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjeta principal de bienvenida -->
+        <div class="themed-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide uppercase theme-badge mb-4">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Videojuego Educativo Interactivo • Español</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-3 leading-tight">
+            TRIVIA: <span class="underline decoration-4 underline-offset-8" style="text-decoration-color: var(--accent-secondary);">CATEGORÍAS GRAMATICALES</span>
+          </h1>
+
+          <p class="text-base sm:text-lg max-w-2xl mx-auto mb-8" style="color: var(--text-secondary);">
+            Pon a prueba tu dominio morfológico, sintáctico y contextual en partidas multijugador por turnos con retroalimentación docente detallada.
+          </p>
+
+          <!-- Resumen rápido de configuración actual -->
+          <div id="home-config-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto mb-8 text-left"></div>
+
+          <!-- Tres botones principales -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 max-w-2xl mx-auto">
+            <button onclick="GameApp.startNewGame()" class="btn-primary-theme flex-1 py-4 px-6 rounded-2xl font-display font-bold text-lg sm:text-xl flex items-center justify-center gap-3 cursor-pointer shadow-lg">
+              <i data-lucide="play" class="w-6 h-6 fill-current"></i>
+              <span>INICIO DEL JUEGO</span>
+            </button>
+
+            <button onclick="GameApp.showScreen('config')" class="btn-secondary-theme py-4 px-6 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer">
+              <i data-lucide="sliders" class="w-5 h-5"></i>
+              <span>CONFIGURACIÓN DEL JUEGO</span>
+            </button>
+
+            <button onclick="GameApp.showScreen('credits')" class="themed-card py-4 px-6 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer hover:scale-[1.02]">
+              <i data-lucide="award" class="w-5 h-5"></i>
+              <span>CRÉDITOS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. PANTALLA DE CRÉDITOS                                               -->
+    <!-- ===================================================================== -->
+    <section id="screen-credits" class="screen-enter hidden flex-1 flex items-center justify-center px-4 py-10">
+      <div class="w-full max-w-2xl themed-card rounded-3xl p-7 sm:p-10 text-center">
+        <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center theme-badge">
+          <i data-lucide="graduation-cap" class="w-9 h-9"></i>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mb-2">CRÉDITOS</h2>
+        <p class="text-sm sm:text-base mb-6" style="color: var(--text-secondary);">
+          Trivia Educativa de Categorías Gramaticales del Español
+        </p>
+
+        <div class="themed-card-alt rounded-2xl p-6 mb-6 space-y-3">
+          <p class="text-xs uppercase tracking-widest font-bold" style="color: var(--text-secondary);">Autoría y Desarrollo Educativo</p>
+          <p class="font-display text-2xl sm:text-3xl font-bold">Karla Loranca, 2026</p>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Banco de 35 reactivos distribuidos en 4 secciones temáticas: Definiciones, Identificación en Contexto, Características Morfológicas y Sintácticas, y Ampliación.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs mb-8" style="color: var(--text-secondary);">
+          <div class="themed-card-alt p-3 rounded-xl">
+            <strong class="block text-sm mb-0.5" style="color: var(--text-primary);">35 Reactivos</strong>
+            Banco académico íntegro
+          </div>
+          <div class="themed-card-alt p-3 rounded-xl">
+            <strong class="block text-sm mb-0.5" style="color: var(--text-primary);">1 a 10 Jugadores</strong>
+            Turnos equitativos
+          </div>
+          <div class="themed-card-alt p-3 rounded-xl col-span-2 sm:col-span-1">
+            <strong class="block text-sm mb-0.5" style="color: var(--text-primary);">Audio MIDI</strong>
+            Tone.js &amp; @tonejs/midi
+          </div>
+        </div>
+
+        <button onclick="GameApp.showScreen('home')" class="btn-primary-theme px-8 py-3.5 rounded-2xl font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          <span>REGRESAR AL MENÚ PRINCIPAL</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. PANTALLA DE CONFIGURACIÓN DEL JUEGO                                -->
+    <!-- ===================================================================== -->
+    <section id="screen-config" class="screen-enter hidden flex-1 px-4 py-8">
+      <div class="w-full max-w-5xl mx-auto space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold">CONFIGURACIÓN DEL JUEGO</h2>
+            <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+              Personaliza el tema visual, la música MIDI, los jugadores, el cronómetro y la cantidad de preguntas.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="ConfigUI.cancelAndReturn()" class="themed-card px-5 py-3 rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer hover:scale-[1.02]">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>REGRESAR</span>
+            </button>
+            <button onclick="ConfigUI.saveConfig()" class="btn-primary-theme px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer shadow-md">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span>GUARDAR CONFIGURACIÓN</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- A. TEMAS VISUALES -->
+        <div class="themed-card rounded-3xl p-6">
+          <div class="flex items-center gap-2.5 mb-4">
+            <i data-lucide="palette" class="w-5 h-5" style="color: var(--accent-primary);"></i>
+            <h3 class="font-display text-xl sm:text-2xl font-bold">A. Temas visuales</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Tema 1 -->
+            <div id="theme-card-academico" onclick="ConfigUI.selectTheme('academico')" class="themed-card-alt rounded-2xl p-4 cursor-pointer border-2 transition hover:scale-[1.01]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display font-bold text-lg">1. Académico moderno</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">Azul · Blanco · Dorado</span>
+              </div>
+              <p class="text-xs mb-3" style="color: var(--text-secondary);">Claridad institucional, contraste limpio y acentos dorados.</p>
+              <!-- Vista previa del tema -->
+              <div class="rounded-xl p-3 border border-blue-200" style="background: linear-gradient(135deg, #eef4ff, #dbeafe);">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white text-blue-900 shadow-sm">Vista previa</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500 text-white">+100 pts</span>
+                </div>
+                <div class="h-2 w-full bg-white/80 rounded-full overflow-hidden mb-2">
+                  <div class="h-full w-3/4" style="background: linear-gradient(90deg, #1d4ed8, #d97706);"></div>
+                </div>
+                <div class="flex gap-1.5">
+                  <div class="flex-1 h-6 rounded-lg bg-blue-700 text-white text-[10px] font-bold flex items-center justify-center">Opción A</div>
+                  <div class="flex-1 h-6 rounded-lg bg-white text-slate-800 border border-blue-200 text-[10px] font-bold flex items-center justify-center">Opción B</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tema 2 -->
+            <div id="theme-card-creativo" onclick="ConfigUI.selectTheme('creativo')" class="themed-card-alt rounded-2xl p-4 cursor-pointer border-2 transition hover:scale-[1.01]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display font-bold text-lg">2. Creativo y juvenil</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 font-semibold">Morado · Rosa · Turquesa</span>
+              </div>
+              <p class="text-xs mb-3" style="color: var(--text-secondary);">Energía vibrante y lúdica con contrastes cromáticos vivos.</p>
+              <!-- Vista previa del tema -->
+              <div class="rounded-xl p-3 border border-purple-200" style="background: linear-gradient(135deg, #faf5ff, #fce7f3);">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white text-purple-900 shadow-sm">Vista previa</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-cyan-500 text-white">Turno ★</span>
+                </div>
+                <div class="h-2 w-full bg-white/80 rounded-full overflow-hidden mb-2">
+                  <div class="h-full w-4/5" style="background: linear-gradient(90deg, #ec4899, #7e22ce, #06b6d4);"></div>
+                </div>
+                <div class="flex gap-1.5">
+                  <div class="flex-1 h-6 rounded-lg bg-purple-700 text-white text-[10px] font-bold flex items-center justify-center">Opción A</div>
+                  <div class="flex-1 h-6 rounded-lg bg-white text-purple-950 border border-pink-300 text-[10px] font-bold flex items-center justify-center">Opción B</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tema 3 -->
+            <div id="theme-card-minimalista" onclick="ConfigUI.selectTheme('minimalista')" class="themed-card-alt rounded-2xl p-4 cursor-pointer border-2 transition hover:scale-[1.01]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-display font-bold text-lg">3. Minimalista</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-semibold">Verde · Beige · Gris</span>
+              </div>
+              <p class="text-xs mb-3" style="color: var(--text-secondary);">Serenidad editorial, lectura reposada y equilibrio natural.</p>
+              <!-- Vista previa del tema -->
+              <div class="rounded-xl p-3 border border-stone-300" style="background: linear-gradient(135deg, #f5f2eb, #e7e1d5);">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-stone-50 text-gray-800 border border-stone-200">Vista previa</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-gray-700 text-white">Calma</span>
+                </div>
+                <div class="h-2 w-full bg-stone-300/70 rounded-full overflow-hidden mb-2">
+                  <div class="h-full w-2/3" style="background: linear-gradient(90deg, #2d6a4f, #40916c);"></div>
+                </div>
+                <div class="flex gap-1.5">
+                  <div class="flex-1 h-6 rounded-lg bg-emerald-800 text-white text-[10px] font-bold flex items-center justify-center">Opción A</div>
+                  <div class="flex-1 h-6 rounded-lg bg-stone-50 text-gray-800 border border-stone-300 text-[10px] font-bold flex items-center justify-center">Opción B</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. MÚSICA Y EFECTOS DE SONIDO (TONE.JS + @TONEJS/MIDI) -->
+        <div class="themed-card rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="music" class="w-5 h-5" style="color: var(--accent-primary);"></i>
+              <h3 class="font-display text-xl sm:text-2xl font-bold">B. Música y efectos de sonido (MIDI)</h3>
+            </div>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3.5 py-1.5 rounded-xl themed-card-alt text-sm font-semibold">
+              <input id="cfg-music-enabled" type="checkbox" onchange="ConfigUI.toggleMusicMaster(this.checked)" class="w-4 h-4 accent-current rounded">
+              <span>Música activada</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+            <button type="button" id="music-opt-concentracion" onclick="ConfigUI.selectMusicTrack('concentracion')" class="themed-card-alt rounded-2xl p-4 text-left border-2 cursor-pointer transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-display font-bold text-lg">1. Concentración</span>
+                <i data-lucide="feather" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs" style="color: var(--text-secondary);">Melodía tranquila con arpegios suaves para estudio y análisis.</p>
+            </button>
+
+            <button type="button" id="music-opt-aventura" onclick="ConfigUI.selectMusicTrack('aventura')" class="themed-card-alt rounded-2xl p-4 text-left border-2 cursor-pointer transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-display font-bold text-lg">2. Aventura</span>
+                <i data-lucide="compass" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs" style="color: var(--text-secondary);">Melodía dinámica con ritmo ascendente y motivo explorador.</p>
+            </button>
+
+            <button type="button" id="music-opt-arcade" onclick="ConfigUI.selectMusicTrack('arcade')" class="themed-card-alt rounded-2xl p-4 text-left border-2 cursor-pointer transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-display font-bold text-lg">3. Arcade</span>
+                <i data-lucide="zap" class="w-4 h-4"></i>
+              </div>
+              <p class="text-xs" style="color: var(--text-secondary);">Melodía energética con pulso vivo de videojuego educativo.</p>
+            </button>
+          </div>
+
+          <!-- Controles de reproducción MIDI -->
+          <div class="themed-card-alt rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="AudioEngine.previewSelected()" class="btn-secondary-theme px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="headphones" class="w-4 h-4"></i>
+                <span>Vista previa</span>
+              </button>
+              <button type="button" onclick="AudioEngine.playMusic()" class="btn-primary-theme px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>Reproducir</span>
+              </button>
+              <button type="button" onclick="AudioEngine.pauseMusic()" class="themed-card px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="pause" class="w-4 h-4"></i>
+                <span>Pausar</span>
+              </button>
+              <button type="button" onclick="AudioEngine.toggleMute()" class="themed-card px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                <i id="cfg-mute-icon" data-lucide="volume-x" class="w-4 h-4"></i>
+                <span id="cfg-mute-label">Silenciar</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3 min-w-[200px] flex-1 sm:flex-initial">
+              <i data-lucide="volume-1" class="w-4 h-4 shrink-0"></i>
+              <label for="cfg-volume-slider" class="text-xs font-bold whitespace-nowrap">Volumen:</label>
+              <input id="cfg-volume-slider" type="range" min="0" max="100" value="70" oninput="AudioEngine.setVolumePercent(this.value)" class="w-full accent-current cursor-pointer">
+              <span id="cfg-volume-value" class="text-xs font-bold w-9 text-right">70%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. NÚMERO DE JUGADORES -->
+        <div class="themed-card rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="users" class="w-5 h-5" style="color: var(--accent-primary);"></i>
+              <h3 class="font-display text-xl sm:text-2xl font-bold">C. Número de jugadores (1 a 10)</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="cfg-player-count" class="text-sm font-bold">Participantes:</label>
+              <select id="cfg-player-count" onchange="ConfigUI.onPlayerCountChange(this.value)" class="themed-card-alt px-4 py-2 rounded-xl font-bold text-sm cursor-pointer">
+                <option value="1">1 jugador</option>
+                <option value="2">2 jugadores</option>
+                <option value="3">3 jugadores</option>
+                <option value="4">4 jugadores</option>
+                <option value="5">5 jugadores</option>
+                <option value="6">6 jugadores</option>
+                <option value="7">7 jugadores</option>
+                <option value="8">8 jugadores</option>
+                <option value="9">9 jugadores</option>
+                <option value="10">10 jugadores</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="text-xs mb-4" style="color: var(--text-secondary);">
+            Edita el nombre de cada participante, elige su emoticono único (😀 😎 🦊 🐼 🐸 🐱 🦁 🐵 🐯 🐰) y revisa su color identificador.
+          </p>
+
+          <div id="cfg-players-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- D y E. MODALIDAD DE JUEGO Y NÚMERO DE PREGUNTAS POR JUGADOR -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- D. Modalidad de juego -->
+          <div class="themed-card rounded-3xl p-6">
+            <div class="flex items-center gap-2.5 mb-4">
+              <i data-lucide="timer" class="w-5 h-5" style="color: var(--accent-primary);"></i>
+              <h3 class="font-display text-xl font-bold">D. Modalidad de juego</h3>
+            </div>
+
+            <div class="space-y-3">
+              <label onclick="ConfigUI.setMode('timed')" class="themed-card-alt rounded-2xl p-4 flex items-start gap-3 cursor-pointer border-2 transition" id="mode-card-timed">
+                <input type="radio" name="gameMode" value="timed" class="mt-1 accent-current">
+                <div class="flex-1">
+                  <div class="font-display font-bold text-base">CON TIEMPO</div>
+                  <p class="text-xs mt-0.5" style="color: var(--text-secondary);">
+                    Cronómetro visible por pregunta. Si el tiempo se agota: 0 puntos y muestra la respuesta correcta con justificación.
+                  </p>
+                  <div id="time-seconds-box" class="mt-3">
+                    <label for="cfg-time-limit" class="block text-xs font-bold mb-1">Segundos por pregunta:</label>
+                    <select id="cfg-time-limit" class="themed-card px-3 py-1.5 rounded-lg text-sm font-bold cursor-pointer">
+                      <option value="15">15 segundos</option>
+                      <option value="30">30 segundos</option>
+                      <option value="45">45 segundos</option>
+                      <option value="60">60 segundos</option>
+                    </select>
+                  </div>
+                </div>
+              </label>
+
+              <label onclick="ConfigUI.setMode('untimed')" class="themed-card-alt rounded-2xl p-4 flex items-start gap-3 cursor-pointer border-2 transition" id="mode-card-untimed">
+                <input type="radio" name="gameMode" value="untimed" class="mt-1 accent-current">
+                <div>
+                  <div class="font-display font-bold text-base">SIN TIEMPO</div>
+                  <p class="text-xs mt-0.5" style="color: var(--text-secondary);">
+                    Sin cronómetro. Cada jugador puede analizar y responder libremente a su propio ritmo.
+                  </p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- E. Número de preguntas por jugador -->
+          <div class="themed-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2.5 mb-4">
+                <i data-lucide="list-checks" class="w-5 h-5" style="color: var(--accent-primary);"></i>
+                <h3 class="font-display text-xl font-bold">E. Preguntas por jugador</h3>
+              </div>
+
+              <p class="text-xs mb-4 leading-relaxed" style="color: var(--text-secondary);">
+                El banco oficial contiene <strong>35 preguntas</strong>. El máximo por participante se calcula como <code>parte entera(35 / jugadores)</code> con tope de 20 preguntas por jugador.
+              </p>
+
+              <div class="mb-4">
+                <label for="cfg-questions-per-player" class="block text-xs font-bold uppercase tracking-wider mb-1.5">
+                  Cantidad válida por jugador:
+                </label>
+                <select id="cfg-questions-per-player" onchange="ConfigUI.updateQuestionsSummary()" class="themed-card-alt w-full px-4 py-3 rounded-xl font-bold text-base cursor-pointer"></select>
+              </div>
+            </div>
+
+            <div id="cfg-questions-calc-box" class="themed-card-alt rounded-2xl p-4 text-xs space-y-1"></div>
+          </div>
+        </div>
+
+        <!-- Botones inferiores de guardar/regresar -->
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-2 pb-6">
+          <button onclick="ConfigUI.cancelAndReturn()" class="themed-card px-6 py-3.5 rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>REGRESAR</span>
+          </button>
+          <button onclick="ConfigUI.saveConfig()" class="btn-primary-theme px-7 py-3.5 rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer shadow-lg">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>GUARDAR CONFIGURACIÓN</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. PANTALLA PRINCIPAL DEL JUEGO                                       -->
+    <!-- ===================================================================== -->
+    <section id="screen-game" class="screen-enter hidden flex-1 flex flex-col px-3 sm:px-6 py-4 sm:py-6">
+      <div class="w-full max-w-6xl mx-auto space-y-4 sm:space-y-5">
+
+        <!-- A. ENCABEZADO -->
+        <header class="themed-card rounded-2xl sm:rounded-3xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center theme-badge font-display font-bold text-lg">
+              G
+            </div>
+            <div>
+              <h2 class="font-display text-lg sm:text-2xl font-bold leading-none">TRIVIA: CATEGORÍAS GRAMATICALES</h2>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs font-bold" style="color: var(--text-secondary);">
+                <span id="hdr-round" class="px-2.5 py-0.5 rounded-full theme-badge">Ronda 1</span>
+                <span id="hdr-question-num" class="px-2.5 py-0.5 rounded-full theme-badge">Pregunta 1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jugador activo -->
+          <div id="hdr-active-player" class="flex items-center gap-2.5 px-4 py-2 rounded-2xl themed-card-alt border-2" style="border-color: var(--accent-secondary);">
+            <span id="hdr-active-avatar" class="text-2xl leading-none">😀</span>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider font-extrabold opacity-75">Turno de</div>
+              <div id="hdr-active-name" class="font-display font-bold text-sm sm:text-base leading-tight">Jugador 1</div>
+            </div>
+          </div>
+
+          <!-- Cronómetro y controles -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div id="hdr-timer-box" class="hidden items-center gap-2 px-3.5 py-2 rounded-2xl font-display font-bold text-base sm:text-lg bg-amber-100 text-amber-900 border border-amber-300">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+              <span id="hdr-timer-val">30s</span>
+            </div>
+
+            <button onclick="GameApp.togglePause()" title="Pausar / Reanudar" class="themed-card p-2.5 sm:px-3.5 sm:py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer hover:scale-105 transition">
+              <i id="hdr-pause-icon" data-lucide="pause" class="w-4 h-4"></i>
+              <span id="hdr-pause-label" class="hidden md:inline">Pausar</span>
+            </button>
+
+            <button onclick="AudioEngine.toggleMute()" title="Activar / Silenciar sonido" class="themed-card p-2.5 sm:px-3.5 sm:py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer hover:scale-105 transition">
+              <i id="hdr-sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+              <span class="hidden md:inline">Sonido</span>
+            </button>
+
+            <button onclick="GameApp.confirmQuitGame()" title="Abandonar partida" class="themed-card p-2.5 sm:px-3.5 sm:py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 text-red-600 cursor-pointer hover:bg-red-50 transition">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              <span class="hidden lg:inline">Salir</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- B. PANEL DE JUGADORES -->
+        <section aria-label="Panel de jugadores">
+          <div id="players-panel" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 py-1"></div>
+        </section>
+
+        <!-- C. BARRA DE PROGRESO GENERAL E INDIVIDUAL -->
+        <section class="themed-card rounded-2xl sm:rounded-3xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold mb-2">
+            <span id="prog-general-label">Progreso general: 0 / 0 preguntas (0%)</span>
+            <div class="flex items-center gap-3">
+              <span id="prog-answered-label" class="text-emerald-700">Respondidas: 0</span>
+              <span id="prog-pending-label" style="color: var(--text-secondary);">Pendientes: 0</span>
+            </div>
+          </div>
+          <div class="w-full h-3.5 rounded-full progress-track-theme overflow-hidden mb-3.5">
+            <div id="prog-general-bar" class="h-full progress-fill-theme rounded-full" style="width: 0%;"></div>
+          </div>
+
+          <div id="prog-individual-list" class="flex flex-wrap gap-2 text-xs"></div>
+        </section>
+
+        <!-- D & E. TARJETA DE PREGUNTA Y OPCIONES DE RESPUESTA -->
+        <main class="themed-card rounded-3xl p-5 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="q-original-id" class="px-3 py-1 rounded-full text-xs font-extrabold theme-badge">Reactivo #1</span>
+              <span id="q-section-badge" class="px-3 py-1 rounded-full text-xs font-bold themed-card-alt">SECCIÓN I</span>
+            </div>
+            <span id="q-meta-goal" class="text-xs font-bold" style="color: var(--text-secondary);">Meta de victoria (80%): 800 pts</span>
+          </div>
+
+          <!-- Enunciado -->
+          <div id="q-text-container" class="transition-all duration-300">
+            <p id="q-text" class="font-display text-xl sm:text-2xl md:text-3xl font-semibold leading-snug"></p>
+          </div>
+
+          <!-- E. Opciones A, B, C, D (2x2 en escritorio, 1 columna en móvil) -->
+          <div id="q-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 pt-1"></div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. PANTALLA ANIMADA DE VICTORIA / EMPATE                              -->
+    <!-- ===================================================================== -->
+    <section id="screen-victory" class="screen-enter hidden flex-1 flex items-center justify-center px-4 py-8">
+      <div class="w-full max-w-4xl themed-card rounded-3xl p-6 sm:p-10 text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase theme-badge">
+          <i data-lucide="trophy" class="w-4 h-4"></i>
+          <span id="victory-reason-badge">¡Meta alcanzada!</span>
+        </div>
+
+        <h2 id="victory-headline" class="font-display text-3xl sm:text-5xl font-bold tracking-tight">
+          ¡TENEMOS UN GANADOR!
+        </h2>
+
+        <!-- Ganador(es) destacado(s) -->
+        <div id="victory-winners-showcase" class="flex flex-wrap items-center justify-center gap-6 py-2"></div>
+
+        <!-- Tabla de posiciones -->
+        <div class="themed-card-alt rounded-2xl p-4 sm:p-6 text-left">
+          <h3 class="font-display text-lg sm:text-xl font-bold mb-3 flex items-center gap-2">
+            <i data-lucide="medal" class="w-5 h-5" style="color: var(--accent-secondary);"></i>
+            <span>Tabla de posiciones</span>
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b text-xs uppercase tracking-wider" style="border-color: var(--border-color); color: var(--text-secondary);">
+                  <th class="py-2.5 px-3 text-left">Lugar</th>
+                  <th class="py-2.5 px-3 text-left">Participante</th>
+                  <th class="py-2.5 px-3 text-center">Respondidas</th>
+                  <th class="py-2.5 px-3 text-right">Puntuación final</th>
+                </tr>
+              </thead>
+              <tbody id="victory-leaderboard-body" class="divide-y" style="border-color: var(--border-color);"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Dos botones obligatorios -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 pt-2">
+          <button onclick="GameApp.playAgainChoice()" class="btn-primary-theme px-7 py-4 rounded-2xl font-display font-bold text-lg flex items-center justify-center gap-2.5 cursor-pointer shadow-lg">
+            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+            <span>VOLVER A JUGAR</span>
+          </button>
+
+          <button onclick="GameApp.returnToMainMenuFromVictory()" class="themed-card px-7 py-4 rounded-2xl font-display font-bold text-lg flex items-center justify-center gap-2.5 cursor-pointer hover:scale-[1.02]">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span>REGRESAR AL MENÚ PRINCIPAL</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE RETROALIMENTACIÓN PEDAGÓGICA (SIN AVANCE AUTOMÁTICO)       -->
+    <!-- ===================================================================== -->
+    <div id="feedback-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm overflow-y-auto">
+      <div id="feedback-card" class="themed-card w-full max-w-2xl rounded-3xl p-6 sm:p-8 my-auto space-y-5 screen-enter">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span id="fb-status-pill" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide mb-2"></span>
+            <h3 id="fb-title" class="font-display text-2xl sm:text-3xl font-bold leading-tight"></h3>
+          </div>
+          <div id="fb-points-badge" class="px-4 py-2 rounded-2xl font-display font-bold text-lg shrink-0"></div>
+        </div>
+
+        <div id="fb-details-box" class="space-y-3 text-sm sm:text-base">
+          <div id="fb-user-choice-row" class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-900">
+            <span class="font-bold block text-xs uppercase tracking-wider mb-0.5">Tu elección:</span>
+            <span id="fb-user-choice-text"></span>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+            <span class="font-bold block text-xs uppercase tracking-wider text-emerald-800 mb-0.5">Respuesta correcta:</span>
+            <span id="fb-correct-text" class="font-semibold"></span>
+          </div>
+
+          <div class="themed-card-alt p-4 sm:p-5 rounded-2xl border">
+            <span class="font-bold block text-xs uppercase tracking-wider mb-1.5" style="color: var(--accent-primary);">
+              Justificación docente:
+            </span>
+            <p id="fb-justification" class="leading-relaxed text-sm sm:text-base" style="color: var(--text-primary);"></p>
+          </div>
+        </div>
+
+        <div class="pt-1 flex justify-end">
+          <button id="fb-continue-btn" onclick="GameApp.continueAfterFeedback()" class="btn-primary-theme w-full sm:w-auto px-8 py-3.5 rounded-2xl font-display font-bold text-lg flex items-center justify-center gap-2 cursor-pointer shadow-md">
+            <span>CONTINUAR</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Pausa -->
+    <div id="pause-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+      <div class="themed-card w-full max-w-md rounded-3xl p-7 text-center space-y-5 screen-enter">
+        <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center theme-badge">
+          <i data-lucide="pause-circle" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold">JUEGO EN PAUSA</h3>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          El cronómetro y los turnos están pausados. Tu progreso queda guardado automáticamente.
+        </p>
+        <div class="flex flex-col gap-3 pt-1">
+          <button onclick="GameApp.resumeGame()" class="btn-primary-theme py-3.5 px-6 rounded-2xl font-display font-bold text-lg flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+            <span>REANUDAR PARTIDA</span>
+          </button>
+          <button onclick="GameApp.confirmQuitGame()" class="themed-card py-3 px-6 rounded-2xl font-bold text-sm text-red-600 cursor-pointer">
+            ABANDONAR Y VOLVER AL MENÚ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. BANCO OFICIAL DE 35 PREGUNTAS (FIDELIDAD ABSOLUTA AL DOCUMENTO)
+     * =========================================================================
+     */
+    const QUESTIONS_BANK = [
+      // SECCIÓN I. DEFINICIONES DE LAS CATEGORÍAS GRAMATICALES (1 a 10)
+      {
+        id: 1,
+        seccion: "SECCIÓN I. DEFINICIONES DE LAS CATEGORÍAS GRAMATICALES",
+        pregunta: "¿Cómo se definen las clases de palabras desde el punto de vista sintáctico y morfológico?",
+        opciones: [
+          "Paradigmas formados según propiedades combinatorias e informaciones morfológicas",
+          "Listas cerradas de vocablos ordenados únicamente por su significado léxico",
+          "Unidades mínimas de sonido que permiten distinguir significados en la lengua",
+          "Agrupaciones exclusivas de palabras que admiten flexión de género y número"
+        ],
+        respuestaCorrecta: "A",
+        respuestaTexto: "Paradigmas formados según propiedades combinatorias e informaciones morfológicas",
+        justificacion: "Las clases de palabras son paradigmas establecidos por sus propiedades combinatorias y los rasgos morfológicos que aceptan."
+      },
+      {
+        id: 2,
+        seccion: "SECCIÓN I. DEFINICIONES DE LAS CATEGORÍAS GRAMATICALES",
+        pregunta: "¿Qué se entiende por «cuantificador» como clase transversal?",
+        opciones: [
+          "Un sustantivo colectivo que siempre designa un conjunto indeterminado de seres",
+          "Una categoría gramatical que expresa cantidad, número o grado",
+          "Un tipo de verbo auxiliar que señala la repetición de una acción en el pasado",
+          "Un morfema derivativo utilizado exclusivamente para formar aumentativos"
+        ],
+        respuestaCorrecta: "B",
+        respuestaTexto: "Una categoría gramatical que expresa cantidad, número o grado",
+        justificacion: "El concepto transversal de cuantificador agrupa elementos adverbiales, pronominales o adjetivales que expresan cantidad, número o grado."
+      },
+      {
+        id: 3,
+        seccion: "SECCIÓN I. DEFINICIONES DE LAS CATEGORÍAS GRAMATICALES",
+        pregunta: "¿Cuál es la definición de «locución adverbial»?",
+        opciones: [
+          "Cualquier adverbio formado mediante la adición del sufijo -mente a un adjetivo",
+          "Un grupo de palabras que modifica únicamente a los nombres propios",
+          "Una unidad léxica formada por varias palabras que ejerce funciones de adverbio",
+          "Una oración subordinada introducida por una conjunción de tiempo o modo"
+        ],
+        respuestaCorrecta: "C",
+        respuestaTexto: "Una unidad léxica formada por varias palabras que ejerce funciones de adverbio",
+        justificacion: "Las locuciones adverbiales (como «de repente» o «sin duda») están constituidas por varias palabras y cumplen las funciones propias del adverbio."
+      },
+      {
+        id: 4,
+        seccion: "SECCIÓN I. DEFINICIONES DE LAS CATEGORÍAS GRAMATICALES",
+        pregunta: "¿Qué caracteriza a la definición de «nombre propio» frente al nombre común?",
+        opciones: [
+          "Clasifica a las entidades según rasgos compartidos y siempre es traducible",
+          "Participa habitualmente en relaciones léxicas de sinonimia y antonimia",
+          "Requiere integrarse en un grupo nominal con artículo para adquirir referencia",
+          "Identifica a un ser entre los demás sin informar de sus rasgos constitutivos"
+        ],
+        respuestaCorrecta: "D",
+        respuestaTexto: "Identifica a un ser entre los demás sin informar de sus rasgos constitutivos",
+        justificacion: "A diferencia del nombre común, el nombre propio individualiza un referente sin describir sus propiedades o rasgos constitutivos."
+      },
+      {
+        id: 5,
+        seccion: "SECCIÓN I. DEFINICIONES DE LAS CATEGORÍAS GRAMATICALES",
+        pregunta: "¿Qué es el «aspecto» en la flexión verbal?",
+        opciones: [
+          "La categoría no deíctica que expresa la estructura interna de las situaciones",
+          "La información deíctica que sitúa un evento respecto al momento del habla",
+          "La marca morfológica que indica la concordancia de número con el sujeto",
+          "La actitud subjetiva del hablante ante la veracidad de lo enunciado"
+        ],
+        respuestaCorrecta: "A",
+        respuestaTexto: "La categoría no deíctica que expresa la estructura interna de las situaciones",
+        justificacion: "El aspecto es una categoría no deíctica que muestra la estructura interna del evento (inicio, desarrollo, repetición o término)."
+      },
+      {
+        id: 6,
+        seccion: "SECCIÓN I. DEFINICIONES DE LAS CATEGORÍAS GRAMATICALES",
+        pregunta: "¿Cómo se definen los verbos «transitivos»?",
+        opciones: [
+          "Verbos que carecen de flexión de tiempo y solo se conjugan en tercera persona",
+          "Verbos que se emplean con un complemento directo",
+          "Verbos que expresan exclusivamente estados permanentes o cualidades del sujeto",
+          "Verbos que nunca admiten la presencia de un sujeto gramatical expreso"
+        ],
+        respuestaCorrecta: "B",
+        respuestaTexto: "Verbos que se emplean con un complemento directo",
+        justificacion: "Los verbos transitivos se emplean cuando existe un complemento directo, a diferencia de los intransitivos."
+      },
+      {
+        id: 7,
+        seccion: "SECCIÓN I. DEFINICIONES DE LAS CATEGORÍAS GRAMATICALES",
+        pregunta: "¿Qué es un «adverbio adjetival» o corto?",
+        opciones: [
+          "Un adjetivo calificativo que ha perdido su sílaba final delante de un sustantivo",
+          "Un adverbio derivado que siempre exige concordancia de género con el sujeto",
+          "Un adverbio con la misma forma que el masculino singular de un adjetivo, pero invariable",
+          "Un adjetivo que funciona como complemento predicativo concordando en plural"
+        ],
+        respuestaCorrecta: "C",
+        respuestaTexto: "Un adverbio con la misma forma que el masculino singular de un adjetivo, pero invariable",
+        justificacion: "Los adverbios adjetivales coinciden formalmente con el masculino singular del adjetivo correspondiente, pero carecen de flexión."
+      },
+      {
+        id: 8,
+        seccion: "SECCIÓN I. DEFINICIONES DE LAS CATEGORÍAS GRAMATICALES",
+        pregunta: "¿Cuál es la definición tradicional de «adjetivo determinativo»?",
+        opciones: [
+          "El que expresa exclusivamente cualidades físicas o morales de un sustantivo",
+          "El que acompaña al verbo para indicar el modo en que se realiza la acción",
+          "El que sustituye por completo a un nombre propio para evitar repeticiones",
+          "El que introduce el grupo nominal y delimita a cuántas y cuáles entidades se refiere el hablante"
+        ],
+        respuestaCorrecta: "D",
+        respuestaTexto: "El que introduce el grupo nominal y delimita a cuántas y cuáles entidades se refiere el hablante",
+        justificacion: "Tradicionalmente, los adjetivos determinativos introducen el grupo nominal y precisan la referencia o cantidad del sustantivo."
+      },
+      {
+        id: 9,
+        seccion: "SECCIÓN I. DEFINICIONES DE LAS CATEGORÍAS GRAMATICALES",
+        pregunta: "¿Qué se entiende por «verbo pronominal» según las marcas del diccionario?",
+        opciones: [
+          "Un verbo que va acompañado de los pronombres «me, te, se, nos, os, se» según la persona",
+          "Un verbo que solo puede conjugarse acompañado de un pronombre personal tónico",
+          "Un verbo transitivo que reemplaza su raíz léxica por un pronombre relativo",
+          "Un verbo invariable que funciona sintácticamente igual que un pronombre indefinido"
+        ],
+        respuestaCorrecta: "A",
+        respuestaTexto: "Un verbo que va acompañado de los pronombres «me, te, se, nos, os, se» según la persona",
+        justificacion: "Los verbos pronominales se conjugan necesariamente con los pronombres átonos correspondientes a cada persona gramatical."
+      },
+      {
+        id: 10,
+        seccion: "SECCIÓN I. DEFINICIONES DE LAS CATEGORÍAS GRAMATICALES",
+        pregunta: "¿Qué expresa el «modo» en la flexión verbal del español?",
+        opciones: [
+          "La duración exacta de una actividad desde su inicio hasta su culminación",
+          "La actitud del hablante hacia la información y la dependencia formal de subordinadas",
+          "La distancia temporal entre el acontecimiento narrado y el momento presente",
+          "La naturaleza animada o inanimada de las entidades que actúan como objeto"
+        ],
+        respuestaCorrecta: "B",
+        respuestaTexto: "La actitud del hablante hacia la información y la dependencia formal de subordinadas",
+        justificacion: "El modo refleja la actitud del hablante (indicativo, subjuntivo, imperativo) y la dependencia formal exigida por ciertos entornos subordinados."
+      },
+
+      // SECCIÓN II. IDENTIFICACIÓN DE CATEGORÍAS EN CONTEXTO (11 a 20)
+      {
+        id: 11,
+        seccion: "SECCIÓN II. IDENTIFICACIÓN DE CATEGORÍAS EN CONTEXTO",
+        pregunta: "En la oración «La película no me gustó NADA», ¿qué categoría gramatical desempeña el elemento en mayúsculas?",
+        opciones: [
+          "Pronombre indefinido",
+          "Sustantivo común",
+          "Adverbio cuantificador",
+          "Adjetivo determinativo"
+        ],
+        respuestaCorrecta: "C",
+        respuestaTexto: "Adverbio cuantificador",
+        justificacion: "En este contexto, «nada» es invariable e incide sobre el verbo indicando grado nulo, por lo que actúa como adverbio cuantificador."
+      },
+      {
+        id: 12,
+        seccion: "SECCIÓN II. IDENTIFICACIÓN DE CATEGORÍAS EN CONTEXTO",
+        pregunta: "En la oración «Las golondrinas vuelan BAJO», ¿a qué categoría gramatical pertenece la palabra en mayúsculas?",
+        opciones: [
+          "Adjetivo calificativo",
+          "Preposición",
+          "Sustantivo masculino",
+          "Adverbio adjetival"
+        ],
+        respuestaCorrecta: "D",
+        respuestaTexto: "Adverbio adjetival",
+        justificacion: "«Bajo» permanece invariable pese a que el sujeto es femenino plural («las golondrinas»), rasgo propio del adverbio adjetival."
+      },
+      {
+        id: 13,
+        seccion: "SECCIÓN II. IDENTIFICACIÓN DE CATEGORÍAS EN CONTEXTO",
+        pregunta: "En la oración «Estas espinacas saben RARAS», ¿qué categoría gramatical tiene el elemento en mayúsculas?",
+        opciones: [
+          "Adjetivo",
+          "Adverbio adjetival",
+          "Sustantivo predicativo",
+          "Pronombre indefinido"
+        ],
+        respuestaCorrecta: "A",
+        respuestaTexto: "Adjetivo",
+        justificacion: "Al concordar en género femenino y número plural con «espinacas», «raras» es un adjetivo en función de complemento predicativo."
+      },
+      {
+        id: 14,
+        seccion: "SECCIÓN II. IDENTIFICACIÓN DE CATEGORÍAS EN CONTEXTO",
+        pregunta: "En la oración «Hoy he preparado POCO» (refiriéndose al café), ¿qué categoría gramatical tiene la palabra en mayúsculas?",
+        opciones: [
+          "Adverbio de cantidad",
+          "Pronombre cuantificador",
+          "Adjetivo calificativo",
+          "Artículo indeterminado"
+        ],
+        respuestaCorrecta: "B",
+        respuestaTexto: "Pronombre cuantificador",
+        justificacion: "«Poco» subsiste sin un sustantivo expreso y desempeña la función de complemento directo en alusión al café: es un pronombre cuantificador."
+      },
+      {
+        id: 15,
+        seccion: "SECCIÓN II. IDENTIFICACIÓN DE CATEGORÍAS EN CONTEXTO",
+        pregunta: "En la oración «Te quedan ALGUNOS días», ¿qué función categorial cumple el elemento en mayúsculas?",
+        opciones: [
+          "Pronombre personal",
+          "Adverbio focal",
+          "Cuantificador adjetival (o adjetivo determinativo)",
+          "Conjunción distributiva"
+        ],
+        respuestaCorrecta: "C",
+        respuestaTexto: "Cuantificador adjetival (o adjetivo determinativo)",
+        justificacion: "«Algunos» modifica al sustantivo «días», concuerda con él en género y número y delimita su cantidad."
+      },
+      {
+        id: 16,
+        seccion: "SECCIÓN II. IDENTIFICACIÓN DE CATEGORÍAS EN CONTEXTO",
+        pregunta: "En la expresión «INCLUSO tus hijos», ¿a qué subclase gramatical pertenece la palabra en mayúsculas?",
+        opciones: [
+          "Adverbio demostrativo",
+          "Preposición impropia",
+          "Adjetivo determinativo",
+          "Adverbio focal"
+        ],
+        respuestaCorrecta: "D",
+        respuestaTexto: "Adverbio focal",
+        justificacion: "«Incluso» forma parte de los adverbios de foco o focales, capaces de incidir directamente sobre grupos nominales."
+      },
+      {
+        id: 17,
+        seccion: "SECCIÓN II. IDENTIFICACIÓN DE CATEGORÍAS EN CONTEXTO",
+        pregunta: "En la oración «Sucedió un poco ANTES de estallar la guerra», ¿qué tipo de adverbio es el elemento en mayúsculas?",
+        opciones: [
+          "Adverbio identificativo o referencial",
+          "Adverbio léxico en -mente",
+          "Adverbio interrogativo",
+          "Adverbio adjetival"
+        ],
+        respuestaCorrecta: "A",
+        respuestaTexto: "Adverbio identificativo o referencial",
+        justificacion: "«Antes» (junto con «después», «delante», «detrás», etc.) es un adverbio identificativo o referencial que ubica tiempos o lugares."
+      },
+      {
+        id: 18,
+        seccion: "SECCIÓN II. IDENTIFICACIÓN DE CATEGORÍAS EN CONTEXTO",
+        pregunta: "En la oración «ME acuerdo de que vino», ¿qué tipo de pronombre es el elemento en mayúsculas?",
+        opciones: [
+          "Pronombre personal tónico",
+          "Pronombre personal átono",
+          "Pronombre posesivo",
+          "Pronombre demostrativo"
+        ],
+        respuestaCorrecta: "B",
+        respuestaTexto: "Pronombre personal átono",
+        justificacion: "Las formas «me, te, se, le, lo, la, nos, os, les, los, las» pertenecen a la serie de pronombres personales átonos."
+      },
+      {
+        id: 19,
+        seccion: "SECCIÓN II. IDENTIFICACIÓN DE CATEGORÍAS EN CONTEXTO",
+        pregunta: "En la expresión «el árbol de DETRÁS de la casa», ¿qué categoría gramatical tiene la palabra en mayúsculas?",
+        opciones: [
+          "Preposición",
+          "Sustantivo",
+          "Adverbio",
+          "Adjetivo"
+        ],
+        respuestaCorrecta: "C",
+        respuestaTexto: "Adverbio",
+        justificacion: "«Detrás» es un adverbio referencial que, por sus propiedades, puede aparecer como término de una preposición («de»)."
+      },
+      {
+        id: 20,
+        seccion: "SECCIÓN II. IDENTIFICACIÓN DE CATEGORÍAS EN CONTEXTO",
+        pregunta: "En la oración «La actriz era RUBIA», ¿cómo se manifiesta sintácticamente la relación de predicación del adjetivo en mayúsculas?",
+        opciones: [
+          "Modificación directa",
+          "Yuxtaposición",
+          "Subordinación adverbial",
+          "Atribución"
+        ],
+        respuestaCorrecta: "D",
+        respuestaTexto: "Atribución",
+        justificacion: "La predicación del adjetivo se manifiesta como modificación dentro del grupo nominal («la actriz rubia») o como atribución mediante un verbo copulativo («La actriz era rubia»)."
+      },
+
+      // SECCIÓN III. CARACTERÍSTICAS MORFOLÓGICAS Y SINTÁCTICAS (21 a 30)
+      {
+        id: 21,
+        seccion: "SECCIÓN III. CARACTERÍSTICAS MORFOLÓGICAS Y SINTÁCTICAS",
+        pregunta: "¿Cuál de las siguientes listas contiene únicamente clases de palabras INVARIABLES?",
+        opciones: [
+          "Preposiciones, conjunciones, interjecciones y adverbios",
+          "Artículos, sustantivos, adjetivos y pronombres",
+          "Adverbios, preposiciones, verbos e interjecciones",
+          "Conjunciones, determinantes, pronombres y adverbios"
+        ],
+        respuestaCorrecta: "A",
+        respuestaTexto: "Preposiciones, conjunciones, interjecciones y adverbios",
+        justificacion: "Carecen de flexión (son invariables) las preposiciones, las conjunciones, las interjecciones y los adverbios."
+      },
+      {
+        id: 22,
+        seccion: "SECCIÓN III. CARACTERÍSTICAS MORFOLÓGICAS Y SINTÁCTICAS",
+        pregunta: "¿Qué característica comparten los determinantes, los adjetivos y los verbos respecto a la flexión de número?",
+        opciones: [
+          "Aportan siempre información cuantitativa independiente sobre los referentes",
+          "Solo presentan número por exigencias de la concordancia",
+          "Carecen por completo de morfemas de número en el español actual",
+          "Únicamente admiten plural cuando acompañan a nombres propios"
+        ],
+        respuestaCorrecta: "B",
+        respuestaTexto: "Solo presentan número por exigencias de la concordancia",
+        justificacion: "Mientras en sustantivos y pronombres el número aporta información cuantitativa, en determinantes, adjetivos y verbos responde a la concordancia."
+      },
+      {
+        id: 23,
+        seccion: "SECCIÓN III. CARACTERÍSTICAS MORFOLÓGICAS Y SINTÁCTICAS",
+        pregunta: "¿Qué característica morfológica distingue a sustantivos como «crisis» o «lunes»?",
+        opciones: [
+          "Cambian de género gramatical al pasar del singular al plural",
+          "Solo pueden emplearse como adjetivos determinativos",
+          "No presentan variación formal de número",
+          "Carecen de género gramatical inherente"
+        ],
+        respuestaCorrecta: "C",
+        respuestaTexto: "No presentan variación formal de número",
+        justificacion: "Sustantivos como «crisis» o «lunes» son invariables en número: mantienen la misma forma tanto en singular como en plural."
+      },
+      {
+        id: 24,
+        seccion: "SECCIÓN III. CARACTERÍSTICAS MORFOLÓGICAS Y SINTÁCTICAS",
+        pregunta: "¿Cuál es la única clase de palabras en español que posee flexión de tiempo, aspecto y modo?",
+        opciones: [
+          "El adverbio",
+          "El pronombre personal",
+          "El adjetivo calificativo",
+          "El verbo"
+        ],
+        respuestaCorrecta: "D",
+        respuestaTexto: "El verbo",
+        justificacion: "La flexión de tiempo, aspecto y modo es exclusiva de la categoría verbal en español."
+      },
+      {
+        id: 25,
+        seccion: "SECCIÓN III. CARACTERÍSTICAS MORFOLÓGICAS Y SINTÁCTICAS",
+        pregunta: "Según la gramática actual, ¿cómo se interpreta el condicional en el sistema modal del español?",
+        opciones: [
+          "Como una forma del modo indicativo",
+          "Como un cuarto modo independiente junto al imperativo",
+          "Como una variante exclusiva del modo subjuntivo",
+          "Como una forma no personal del verbo sin valor modal"
+        ],
+        respuestaCorrecta: "A",
+        respuestaTexto: "Como una forma del modo indicativo",
+        justificacion: "En la gramática contemporánea del español se distinguen tres modos (indicativo, subjuntivo e imperativo) y el condicional se integra en el indicativo."
+      },
+      {
+        id: 26,
+        seccion: "SECCIÓN III. CARACTERÍSTICAS MORFOLÓGICAS Y SINTÁCTICAS",
+        pregunta: "¿Qué elementos suelen rechazar la modificación directa por parte de los adjetivos?",
+        opciones: [
+          "Los sustantivos comunes y los infinitivos sustantivados",
+          "Los pronombres personales y los nombres propios (salvo epítetos)",
+          "Los sustantivos contables y los pronombres indefinidos",
+          "Los nombres colectivos y los sustantivos abstractos"
+        ],
+        respuestaCorrecta: "B",
+        respuestaTexto: "Los pronombres personales y los nombres propios (salvo epítetos)",
+        justificacion: "Los pronombres personales (*tú guapo) y los nombres propios rechazan modificadores adjetivales restrictivos, aunque los nombres propios aceptan epítetos."
+      },
+      {
+        id: 27,
+        seccion: "SECCIÓN III. CARACTERÍSTICAS MORFOLÓGICAS Y SINTÁCTICAS",
+        pregunta: "¿Qué propiedad gramatical comparten los pronombres personales con los posesivos?",
+        opciones: [
+          "La flexión de tiempo y aspecto",
+          "La invariabilidad en género y número",
+          "El rasgo gramatical de persona",
+          "La incapacidad de funcionar como elementos deícticos"
+        ],
+        respuestaCorrecta: "C",
+        respuestaTexto: "El rasgo gramatical de persona",
+        justificacion: "Dentro del sistema pronominal, el rasgo gramatical de persona es propio de los pronombres personales y compartido por los posesivos."
+      },
+      {
+        id: 28,
+        seccion: "SECCIÓN III. CARACTERÍSTICAS MORFOLÓGICAS Y SINTÁCTICAS",
+        pregunta: "Respecto al aspecto léxico (o modo de acción), ¿en qué clase se agrupan predicados como «alcanzar la cima», «llegar» o «perder las llaves»?",
+        opciones: [
+          "Estados",
+          "Actividades",
+          "Realizaciones o efectuaciones",
+          "Consecuciones o logros"
+        ],
+        respuestaCorrecta: "D",
+        respuestaTexto: "Consecuciones o logros",
+        justificacion: "Las consecuciones o logros son situaciones puntuales con culminación inmediata, como «alcanzar la cima», «llegar», «caerse» o «perder las llaves»."
+      },
+      {
+        id: 29,
+        seccion: "SECCIÓN III. CARACTERÍSTICAS MORFOLÓGICAS Y SINTÁCTICAS",
+        pregunta: "¿Qué implica la marca gramatical «m. o f.» en un diccionario para un sustantivo como «mar»?",
+        opciones: [
+          "Que puede usarse en masculino o femenino sin cambio de significado",
+          "Que cambia por completo de significado según el género elegido",
+          "Que designa únicamente a seres humanos de distinto sexo",
+          "Que es un sustantivo invariable que solo admite el artículo neutro «lo»"
+        ],
+        respuestaCorrecta: "A",
+        respuestaTexto: "Que puede usarse en masculino o femenino sin cambio de significado",
+        justificacion: "La indicación «m. o f.» señala sustantivos ambiguos en cuanto al género, que admiten ambos géneros sin alterar su significado fundamental."
+      },
+      {
+        id: 30,
+        seccion: "SECCIÓN III. CARACTERÍSTICAS MORFOLÓGICAS Y SINTÁCTICAS",
+        pregunta: "¿Qué restricción presentan los pronombres personales TÓNICOS (como «él» o «ella») en comparación con los átonos?",
+        opciones: [
+          "No pueden desempeñar nunca la función de sujeto en la oración",
+          "Tienen muy restringida la posibilidad de aludir a entidades inanimadas sin preposición",
+          "Carecen de contenido deíctico para referirse a los participantes del discurso",
+          "Solo pueden aparecer delante de verbos en modo imperativo"
+        ],
+        respuestaCorrecta: "B",
+        respuestaTexto: "Tienen muy restringida la posibilidad de aludir a entidades inanimadas sin preposición",
+        justificacion: "Los pronombres tónicos difícilmente se refieren a cosas inanimadas como sujeto (*Ella [la novela] es divertida), restricción que se atenúa tras preposición."
+      },
+
+      // SECCIÓN IV. AMPLIACIÓN: DEFINICIONES, CONTEXTO Y CARACTERÍSTICAS (31 a 35)
+      {
+        id: 31,
+        seccion: "SECCIÓN IV. AMPLIACIÓN: DEFINICIONES, CONTEXTO Y CARACTERÍSTICAS",
+        pregunta: "¿Cómo se define el «adjetivo» en función de su relación con el sustantivo?",
+        opciones: [
+          "Palabra que califica o determina al sustantivo y concuerda con él en género y número",
+          "Palabra invariable que enlaza oraciones subordinadas dentro de una oración compuesta",
+          "Palabra que sustituye al verbo principal cuando la oración carece de sujeto expreso",
+          "Palabra que expresa acciones con flexión de tiempo, modo, persona y número"
+        ],
+        respuestaCorrecta: "A",
+        respuestaTexto: "Palabra que califica o determina al sustantivo y concuerda con él en género y número",
+        justificacion: "El adjetivo califica o determina al sustantivo aportándole alguna cualidad y concuerda con él en género y número."
+      },
+      {
+        id: 32,
+        seccion: "SECCIÓN IV. AMPLIACIÓN: DEFINICIONES, CONTEXTO Y CARACTERÍSTICAS",
+        pregunta: "En la oración «FRANCAMENTE, no entiendo tus razones», ¿qué tipo de información aporta el adverbio en mayúsculas?",
+        opciones: [
+          "Información locativa que precisa el espacio físico donde ocurre la acción",
+          "Información modal relativa a la enunciación o al acto verbal mismo",
+          "Información temporal que sitúa el evento en un momento posterior al habla",
+          "Información cuantitativa que indica el grado de intensidad del sustantivo"
+        ],
+        respuestaCorrecta: "B",
+        respuestaTexto: "Información modal relativa a la enunciación o al acto verbal mismo",
+        justificacion: "Adverbios como «francamente» aportan informaciones modales relativas a la enunciación (el acto verbal mismo), a diferencia de «posiblemente», que afecta al contenido del enunciado."
+      },
+      {
+        id: 33,
+        seccion: "SECCIÓN IV. AMPLIACIÓN: DEFINICIONES, CONTEXTO Y CARACTERÍSTICAS",
+        pregunta: "En la oración «¡CARAMBA, qué sorpresa tan agradable!», ¿a qué clase sintáctica de palabras pertenece el elemento en mayúsculas?",
+        opciones: [
+          "Conjunción",
+          "Preposición",
+          "Interjección",
+          "Artículo"
+        ],
+        respuestaCorrecta: "C",
+        respuestaTexto: "Interjección",
+        justificacion: "Voces como «eh» o «caramba» pertenecen a la clase invariable de las interjecciones."
+      },
+      {
+        id: 34,
+        seccion: "SECCIÓN IV. AMPLIACIÓN: DEFINICIONES, CONTEXTO Y CARACTERÍSTICAS",
+        pregunta: "¿Qué particularidad morfológica comparten los sustantivos de persona como «pianista» o «turista»?",
+        opciones: [
+          "Carecen de variación formal de número entre singular y plural",
+          "Solo pueden combinarse con verbos intransitivos o copulativos",
+          "Cambian de significado léxico cuando se combinan con artículo femenino",
+          "No presentan variación formal de género entre masculino y femenino"
+        ],
+        respuestaCorrecta: "D",
+        respuestaTexto: "No presentan variación formal de género entre masculino y femenino",
+        justificacion: "Algunos sustantivos de persona, como «pianista» o «turista», mantienen una única forma sin variación morfológica de género."
+      },
+      {
+        id: 35,
+        seccion: "SECCIÓN IV. AMPLIACIÓN: DEFINICIONES, CONTEXTO Y CARACTERÍSTICAS",
+        pregunta: "En el diccionario, ¿qué indica la marca gramatical «m. y f.» junto a sustantivos como «estudiante» o «gato, ta»?",
+        opciones: [
+          "Que el sustantivo solo es válido en masculino dentro de contextos formales",
+          "Que la palabra cambia completamente de referente inanimado según el artículo",
+          "Que la palabra puede emplearse para referirse tanto a seres masculinos como femeninos",
+          "Que el sustantivo es invariable en número y rechaza el plural"
+        ],
+        respuestaCorrecta: "C",
+        respuestaTexto: "Que la palabra puede emplearse para referirse tanto a seres masculinos como femeninos",
+        justificacion: "La marca «m. y f.» señala que el nombre sirve para referirse a seres masculinos y femeninos, ya sea con una única forma («el/la estudiante») o con dos («el gato, la gata»)."
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. CONSTANTES DE AVATARES, COLORES Y CONFIGURACIÓN POR DEFECTO
+     * =========================================================================
+     */
+    const AVATAR_POOL = ["😀", "😎", "🦊", "🐼", "🐸", "🐱", "🦁", "🐵", "🐯", "🐰"];
+    const PLAYER_COLORS = [
+      "#2563eb", // Azul
+      "#e11d48", // Carmesí / Rosa
+      "#0d9488", // Verde azulado
+      "#d97706", // Ámbar
+      "#7c3aed", // Violeta
+      "#16a34a", // Verde
+      "#ea580c", // Naranja
+      "#0284c7", // Celeste
+      "#9333ea", // Púrpura
+      "#4f46e5"  // Índigo
+    ];
+
+    const DEFAULT_CONFIG = {
+      theme: "academico",
+      musicEnabled: true,
+      musicTrack: "concentracion",
+      volumePercent: 70,
+      muted: false,
+      playerCount: 2,
+      players: [
+        { name: "Jugador 1", avatar: "😀", color: PLAYER_COLORS[0] },
+        { name: "Jugador 2", avatar: "😎", color: PLAYER_COLORS[1] },
+        { name: "Jugador 3", avatar: "🦊", color: PLAYER_COLORS[2] },
+        { name: "Jugador 4", avatar: "🐼", color: PLAYER_COLORS[3] },
+        { name: "Jugador 5", avatar: "🐸", color: PLAYER_COLORS[4] },
+        { name: "Jugador 6", avatar: "🐱", color: PLAYER_COLORS[5] },
+        { name: "Jugador 7", avatar: "🦁", color: PLAYER_COLORS[6] },
+        { name: "Jugador 8", avatar: "🐵", color: PLAYER_COLORS[7] },
+        { name: "Jugador 9", avatar: "🐯", color: PLAYER_COLORS[8] },
+        { name: "Jugador 10", avatar: "🐰", color: PLAYER_COLORS[9] }
+      ],
+      mode: "timed",
+      timeLimit: 30,
+      questionsPerPlayer: 5
+    };
+
+    const STORAGE_KEYS = {
+      CONFIG: "trivia_gramatica_config_2026_v1",
+      GAME_STATE: "trivia_gramatica_active_game_2026_v1"
+    };
+
+    /**
+     * =========================================================================
+     * 3. MOTOR DE AUDIO CON TONE.JS Y @TONEJS/MIDI
+     * =========================================================================
+     */
+    const AudioEngine = (() => {
+      let initialized = false;
+      let synth = null;
+      let effectSynth = null;
+      let loopId = null;
+      let isPlaying = false;
+      let currentMode = "bg"; // "bg" | "victory"
+
+      function buildMidiData(trackKey) {
+        const MidiClass = (window.Midi && window.Midi.Midi) || window.Midi;
+        if (!MidiClass) return null;
+
+        const midi = new MidiClass();
+        const track = midi.addTrack();
+
+        if (trackKey === "concentracion") {
+          midi.header.setTempo(76);
+          const notes = [
+            { n: "C4", t: 0.0, d: 0.9 }, { n: "E4", t: 0.5, d: 0.9 }, { n: "G4", t: 1.0, d: 0.9 }, { n: "B4", t: 1.5, d: 0.9 },
+            { n: "A3", t: 2.0, d: 0.9 }, { n: "C4", t: 2.5, d: 0.9 }, { n: "E4", t: 3.0, d: 0.9 }, { n: "G4", t: 3.5, d: 0.9 },
+            { n: "F3", t: 4.0, d: 0.9 }, { n: "A3", t: 4.5, d: 0.9 }, { n: "C4", t: 5.0, d: 0.9 }, { n: "E4", t: 5.5, d: 0.9 },
+            { n: "G3", t: 6.0, d: 0.9 }, { n: "B3", t: 6.5, d: 0.9 }, { n: "D4", t: 7.0, d: 0.9 }, { n: "F4", t: 7.5, d: 0.9 }
+          ];
+          notes.forEach(item => track.addNote({ name: item.n, time: item.t, duration: item.d, velocity: 0.45 }));
+          return { midi, duration: 8.0 };
+        }
+
+        if (trackKey === "aventura") {
+          midi.header.setTempo(112);
+          const notes = [
+            { n: "C4", t: 0.0, d: 0.35 }, { n: "G4", t: 0.4, d: 0.35 }, { n: "A4", t: 0.8, d: 0.35 }, { n: "G4", t: 1.2, d: 0.55 },
+            { n: "E4", t: 1.8, d: 0.35 }, { n: "F4", t: 2.2, d: 0.35 }, { n: "A4", t: 2.6, d: 0.35 }, { n: "G4", t: 3.0, d: 0.75 },
+            { n: "D4", t: 3.8, d: 0.35 }, { n: "A4", t: 4.2, d: 0.35 }, { n: "B4", t: 4.6, d: 0.35 }, { n: "A4", t: 5.0, d: 0.55 },
+            { n: "G4", t: 5.6, d: 0.35 }, { n: "E4", t: 6.0, d: 0.35 }, { n: "D4", t: 6.4, d: 0.35 }, { n: "C4", t: 6.8, d: 0.9 }
+          ];
+          notes.forEach(item => track.addNote({ name: item.n, time: item.t, duration: item.d, velocity: 0.62 }));
+          return { midi, duration: 7.8 };
+        }
+
+        if (trackKey === "arcade") {
+          midi.header.setTempo(134);
+          const notes = [
+            { n: "C5", t: 0.0, d: 0.22 }, { n: "E5", t: 0.25, d: 0.22 }, { n: "G5", t: 0.5, d: 0.22 }, { n: "C6", t: 0.75, d: 0.35 },
+            { n: "A4", t: 1.15, d: 0.22 }, { n: "C5", t: 1.4, d: 0.22 }, { n: "E5", t: 1.65, d: 0.22 }, { n: "A5", t: 1.9, d: 0.35 },
+            { n: "F4", t: 2.3, d: 0.22 }, { n: "A4", t: 2.55, d: 0.22 }, { n: "C5", t: 2.8, d: 0.22 }, { n: "F5", t: 3.05, d: 0.35 },
+            { n: "G4", t: 3.45, d: 0.22 }, { n: "B4", t: 3.7, d: 0.22 }, { n: "D5", t: 3.95, d: 0.22 }, { n: "G5", t: 4.2, d: 0.45 }
+          ];
+          notes.forEach(item => track.addNote({ name: item.n, time: item.t, duration: item.d, velocity: 0.68 }));
+          return { midi, duration: 4.7 };
+        }
+
+        // Fanfarria MIDI de victoria
+        midi.header.setTempo(118);
+        const fanfare = [
+          { n: "C5", t: 0.0, d: 0.25 }, { n: "E5", t: 0.26, d: 0.25 }, { n: "G5", t: 0.52, d: 0.25 }, { n: "C6", t: 0.78, d: 0.7 },
+          { n: "G5", t: 1.55, d: 0.25 }, { n: "A5", t: 1.82, d: 0.25 }, { n: "C6", t: 2.1, d: 0.95 }
+        ];
+        fanfare.forEach(item => track.addNote({ name: item.n, time: item.t, duration: item.d, velocity: 0.75 }));
+        return { midi, duration: 3.2 };
+      }
+
+      async function ensureInit() {
+        if (typeof Tone === "undefined") return false;
+        if (!initialized) {
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: "triangle" },
+            envelope: { attack: 0.02, decay: 0.2, sustain: 0.35, release: 0.6 }
+          }).toDestination();
+
+          effectSynth = new Tone.Synth({
+            oscillator: { type: "sine" },
+            envelope: { attack: 0.01, decay: 0.15, sustain: 0.1, release: 0.25 }
+          }).toDestination();
+
+          initialized = true;
+        }
+        if (Tone.context.state !== "running") {
+          await Tone.start();
+        }
+        applyVolumeAndMute();
+        return true;
+      }
+
+      function applyVolumeAndMute() {
+        const cfg = ConfigManager.get();
+        if (!initialized || typeof Tone === "undefined") return;
+        const effectiveSilent = !cfg.musicEnabled || cfg.muted || cfg.volumePercent <= 0;
+        Tone.Destination.mute = effectiveSilent;
+        if (!effectiveSilent) {
+          // Mapear 1..100 a -24dB .. 0dB
+          const db = -24 + (cfg.volumePercent / 100) * 24;
+          Tone.Destination.volume.rampTo(db, 0.08);
+        }
+      }
+
+      function clearLoop() {
+        if (loopId !== null) {
+          clearInterval(loopId);
+          loopId = null;
+        }
+      }
+
+      function triggerMidiSequence(trackKey) {
+        if (!initialized || !synth) return;
+        const cfg = ConfigManager.get();
+        if (!cfg.musicEnabled || cfg.muted) return;
+
+        const built = buildMidiData(trackKey);
+        if (built && built.midi && built.midi.tracks.length > 0) {
+          const now = Tone.now() + 0.05;
+          built.midi.tracks[0].notes.forEach(note => {
+            synth.triggerAttackRelease(note.name, Math.max(0.1, note.duration), now + note.time, note.velocity);
+          });
+          return built.duration;
+        }
+        return 4.0;
+      }
+
+      async function playMusic(mode = "bg") {
+        const cfg = ConfigManager.get();
+        if (!cfg.musicEnabled) return;
+        const ok = await ensureInit();
+        if (!ok) return;
+
+        currentMode = mode;
+        clearLoop();
+        isPlaying = true;
+
+        const keyToPlay = mode === "victory" ? "victory" : cfg.musicTrack;
+        const cycleSec = triggerMidiSequence(keyToPlay);
+
+        loopId = setInterval(() => {
+          const latestCfg = ConfigManager.get();
+          if (!latestCfg.musicEnabled || !isPlaying) return;
+          const activeKey = currentMode === "victory" ? "victory" : latestCfg.musicTrack;
+          triggerMidiSequence(activeKey);
+        }, Math.max(2500, cycleSec * 1000));
+
+        updateSoundUI();
+      }
+
+      function pauseMusic() {
+        isPlaying = false;
+        clearLoop();
+        updateSoundUI();
+      }
+
+      async function previewSelected() {
+        const cfg = ConfigManager.get();
+        if (!cfg.musicEnabled) {
+          Swal.fire({
+            icon: "info",
+            title: "Música desactivada",
+            text: "Activa la casilla «Música activada» para escuchar la vista previa MIDI."
+          });
+          return;
+        }
+        const ok = await ensureInit();
+        if (!ok) return;
+        const wasPlaying = isPlaying;
+        clearLoop();
+        isPlaying = true;
+        const dur = triggerMidiSequence(cfg.musicTrack);
+        setTimeout(() => {
+          if (!wasPlaying) {
+            isPlaying = false;
+          } else {
+            playMusic(currentMode);
+          }
+          updateSoundUI();
+        }, Math.min(3600, dur * 1000));
+      }
+
+      async function toggleMute() {
+        const cfg = ConfigManager.get();
+        if (!cfg.musicEnabled && cfg.muted) {
+          cfg.musicEnabled = true;
+          cfg.muted = false;
+        } else {
+          cfg.muted = !cfg.muted;
+        }
+        ConfigManager.set(cfg);
+        await ensureInit();
+        applyVolumeAndMute();
+        if (!cfg.muted && cfg.musicEnabled && !isPlaying) {
+          playMusic(currentMode);
+        }
+        updateSoundUI();
+      }
+
+      function setVolumePercent(val) {
+        const num = Math.max(0, Math.min(100, Number(val) || 0));
+        const cfg = ConfigManager.get();
+        cfg.volumePercent = num;
+        if (num > 0) cfg.muted = false;
+        ConfigManager.set(cfg);
+        applyVolumeAndMute();
+        updateSoundUI();
+      }
+
+      async function playCorrectEffect() {
+        const cfg = ConfigManager.get();
+        if (!cfg.musicEnabled || cfg.muted) return;
+        const ok = await ensureInit();
+        if (!ok || !effectSynth) return;
+        const now = Tone.now();
+        effectSynth.triggerAttackRelease("C5", "0.14", now, 0.7);
+        effectSynth.triggerAttackRelease("E5", "0.14", now + 0.12, 0.75);
+        effectSynth.triggerAttackRelease("G5", "0.28", now + 0.24, 0.85);
+      }
+
+      async function playWrongEffect() {
+        const cfg = ConfigManager.get();
+        if (!cfg.musicEnabled || cfg.muted) return;
+        const ok = await ensureInit();
+        if (!ok || !effectSynth) return;
+        const now = Tone.now();
+        effectSynth.triggerAttackRelease("E4", "0.18", now, 0.55);
+        effectSynth.triggerAttackRelease("C4", "0.28", now + 0.16, 0.5);
+      }
+
+      async function playTimeoutEffect() {
+        const cfg = ConfigManager.get();
+        if (!cfg.musicEnabled || cfg.muted) return;
+        const ok = await ensureInit();
+        if (!ok || !effectSynth) return;
+        const now = Tone.now();
+        effectSynth.triggerAttackRelease("G4", "0.16", now, 0.55);
+        effectSynth.triggerAttackRelease("F#4", "0.16", now + 0.15, 0.5);
+        effectSynth.triggerAttackRelease("F4", "0.3", now + 0.3, 0.45);
+      }
+
+      function updateSoundUI() {
+        const cfg = ConfigManager.get();
+        const isSilent = !cfg.musicEnabled || cfg.muted;
+        const labelText = isSilent ? "Sonido: Silenciado" : `Sonido: ${cfg.volumePercent}%`;
+
+        const homeLabel = document.getElementById("home-sound-label");
+        if (homeLabel) homeLabel.textContent = labelText;
+
+        ["home-sound-icon", "hdr-sound-icon"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute("data-lucide", isSilent ? "volume-x" : "volume-2");
+        });
+
+        const cfgMuteLabel = document.getElementById("cfg-mute-label");
+        const cfgMuteIcon = document.getElementById("cfg-mute-icon");
+        if (cfgMuteLabel) cfgMuteLabel.textContent = cfg.muted ? "Activar sonido" : "Silenciar";
+        if (cfgMuteIcon) cfgMuteIcon.setAttribute("data-lucide", cfg.muted ? "volume-2" : "volume-x");
+
+        const volVal = document.getElementById("cfg-volume-value");
+        const volSlider = document.getElementById("cfg-volume-slider");
+        if (volVal) volVal.textContent = `${cfg.volumePercent}%`;
+        if (volSlider) volSlider.value = cfg.volumePercent;
+
+        const masterChk = document.getElementById("cfg-music-enabled");
+        if (masterChk) masterChk.checked = !!cfg.musicEnabled;
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      return {
+        ensureInit,
+        playMusic,
+        pauseMusic,
+        previewSelected,
+        toggleMute,
+        setVolumePercent,
+        playCorrectEffect,
+        playWrongEffect,
+        playTimeoutEffect,
+        updateSoundUI
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * 4. GESTOR DE CONFIGURACIÓN Y VALIDACIONES
+     * =========================================================================
+     */
+    const ConfigManager = (() => {
+      let currentConfig = cloneConfig(DEFAULT_CONFIG);
+
+      function cloneConfig(src) {
+        return {
+          theme: ["academico", "creativo", "minimalista"].includes(src.theme) ? src.theme : "academico",
+          musicEnabled: typeof src.musicEnabled === "boolean" ? src.musicEnabled : true,
+          musicTrack: ["concentracion", "aventura", "arcade"].includes(src.musicTrack) ? src.musicTrack : "concentracion",
+          volumePercent: Math.max(0, Math.min(100, Number(src.volumePercent ?? 70))),
+          muted: typeof src.muted === "boolean" ? src.muted : false,
+          playerCount: Math.max(1, Math.min(10, parseInt(src.playerCount ?? 2, 10) || 2)),
+          players: Array.from({ length: 10 }, (_, idx) => {
+            const p = (src.players && src.players[idx]) || DEFAULT_CONFIG.players[idx];
+            return {
+              name: (p && p.name ? String(p.name).trim() : "") || `Jugador ${idx + 1}`,
+              avatar: AVATAR_POOL.includes(p && p.avatar) ? p.avatar : AVATAR_POOL[idx % AVATAR_POOL.length],
+              color: (p && p.color) || PLAYER_COLORS[idx % PLAYER_COLORS.length]
+            };
+          }),
+          mode: src.mode === "untimed" ? "untimed" : "timed",
+          timeLimit: [15, 30, 45, 60].includes(Number(src.timeLimit)) ? Number(src.timeLimit) : 30,
+          questionsPerPlayer: Math.max(1, parseInt(src.questionsPerPlayer ?? 5, 10) || 5)
+        };
+      }
+
+      function loadFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.CONFIG);
+          if (raw) {
+            currentConfig = cloneConfig(JSON.parse(raw));
+          }
+        } catch (err) {
+          console.warn("Error cargando configuración:", err);
+          currentConfig = cloneConfig(DEFAULT_CONFIG);
+        }
+        applyTheme(currentConfig.theme);
+        clampQuestionsToValidMax();
+        return get();
+      }
+
+      function get() {
+        return cloneConfig(currentConfig);
+      }
+
+      function set(newCfg) {
+        currentConfig = cloneConfig(newCfg);
+        clampQuestionsToValidMax();
+        applyTheme(currentConfig.theme);
+        try {
+          localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(currentConfig));
+        } catch (err) {
+          console.warn("No se pudo guardar en localStorage:", err);
+        }
+        return get();
+      }
+
+      function getMaxQuestionsPerPlayer(playerCount) {
+        const count = Math.max(1, Math.min(10, parseInt(playerCount, 10) || 1));
+        const maxFromBank = Math.floor(QUESTIONS_BANK.length / count);
+        return Math.max(1, Math.min(20, maxFromBank));
+      }
+
+      function clampQuestionsToValidMax() {
+        const maxQ = getMaxQuestionsPerPlayer(currentConfig.playerCount);
+        if (currentConfig.questionsPerPlayer > maxQ) {
+          currentConfig.questionsPerPlayer = maxQ;
+        }
+        if (currentConfig.questionsPerPlayer < 1) {
+          currentConfig.questionsPerPlayer = 1;
+        }
+      }
+
+      function applyTheme(themeKey) {
+        const valid = ["academico", "creativo", "minimalista"].includes(themeKey) ? themeKey : "academico";
+        document.body.setAttribute("data-theme", valid);
+      }
+
+      return {
+        loadFromStorage,
+        get,
+        set,
+        getMaxQuestionsPerPlayer,
+        applyTheme
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * 5. INTERFAZ DE CONFIGURACIÓN
+     * =========================================================================
+     */
+    const ConfigUI = (() => {
+      let draft = null;
+
+      function open() {
+        draft = ConfigManager.get();
+        renderAll();
+      }
+
+      function renderAll() {
+        renderThemeSelection();
+        renderMusicSelection();
+        renderPlayersEditor();
+        renderModeSelection();
+        renderQuestionsDropdown();
+        AudioEngine.updateSoundUI();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function selectTheme(themeKey) {
+        draft.theme = themeKey;
+        ConfigManager.applyTheme(themeKey);
+        renderThemeSelection();
+      }
+
+      function renderThemeSelection() {
+        ["academico", "creativo", "minimalista"].forEach(t => {
+          const card = document.getElementById(`theme-card-${t}`);
+          if (!card) return;
+          if (draft.theme === t) {
+            card.style.borderColor = "var(--accent-primary)";
+            card.style.boxShadow = "0 0 0 3px rgba(59, 130, 246, 0.2)";
+          } else {
+            card.style.borderColor = "var(--border-color)";
+            card.style.boxShadow = "none";
+          }
+        });
+      }
+
+      function toggleMusicMaster(enabled) {
+        draft.musicEnabled = !!enabled;
+        const cfg = ConfigManager.get();
+        cfg.musicEnabled = draft.musicEnabled;
+        ConfigManager.set(cfg);
+        if (!draft.musicEnabled) {
+          AudioEngine.pauseMusic();
+        }
+        AudioEngine.updateSoundUI();
+      }
+
+      function selectMusicTrack(track) {
+        draft.musicTrack = track;
+        const cfg = ConfigManager.get();
+        cfg.musicTrack = track;
+        ConfigManager.set(cfg);
+        renderMusicSelection();
+      }
+
+      function renderMusicSelection() {
+        ["concentracion", "aventura", "arcade"].forEach(tr => {
+          const btn = document.getElementById(`music-opt-${tr}`);
+          if (!btn) return;
+          if (draft.musicTrack === tr) {
+            btn.style.borderColor = "var(--accent-primary)";
+            btn.style.backgroundColor = "var(--badge-bg)";
+          } else {
+            btn.style.borderColor = "var(--border-color)";
+            btn.style.backgroundColor = "var(--bg-surface-alt)";
+          }
+        });
+      }
+
+      function onPlayerCountChange(val) {
+        draft.playerCount = Math.max(1, Math.min(10, parseInt(val, 10) || 1));
+        ensureUniqueAvatarsAmongActivePlayers();
+        renderPlayersEditor();
+        renderQuestionsDropdown();
+      }
+
+      function ensureUniqueAvatarsAmongActivePlayers() {
+        const used = new Set();
+        for (let i = 0; i < draft.playerCount; i++) {
+          const av = draft.players[i].avatar;
+          if (av && !used.has(av)) {
+            used.add(av);
+          } else {
+            const free = AVATAR_POOL.find(x => !used.has(x)) || AVATAR_POOL[i % AVATAR_POOL.length];
+            draft.players[i].avatar = free;
+            used.add(free);
+          }
+        }
+      }
+
+      function setPlayerName(index, value) {
+        draft.players[index].name = value;
+      }
+
+      function setPlayerAvatar(index, emoji) {
+        const otherIndex = draft.players.findIndex((p, idx) => idx !== index && idx < draft.playerCount && p.avatar === emoji);
+        if (otherIndex !== -1) {
+          // Intercambiar avatares para evitar duplicados siempre que sea posible
+          const prevAvatar = draft.players[index].avatar;
+          draft.players[index].avatar = emoji;
+          draft.players[otherIndex].avatar = prevAvatar;
+        } else {
+          draft.players[index].avatar = emoji;
+        }
+        renderPlayersEditor();
+      }
+
+      function renderPlayersEditor() {
+        ensureUniqueAvatarsAmongActivePlayers();
+        const selectEl = document.getElementById("cfg-player-count");
+        if (selectEl) selectEl.value = String(draft.playerCount);
+
+        const grid = document.getElementById("cfg-players-grid");
+        if (!grid) return;
+
+        let html = "";
+        for (let i = 0; i < draft.playerCount; i++) {
+          const p = draft.players[i];
+          const takenByOthers = new Set(
+            draft.players
+              .slice(0, draft.playerCount)
+              .filter((_, idx) => idx !== i)
+              .map(x => x.avatar)
+          );
+
+          const avatarButtons = AVATAR_POOL.map(emoji => {
+            const isSelected = p.avatar === emoji;
+            const isTaken = takenByOthers.has(emoji);
+            return `
+              <button type="button"
+                onclick="ConfigUI.setPlayerAvatar(${i}, '${emoji}')"
+                title="${isSelected ? 'Avatar seleccionado' : isTaken ? 'En uso por otro jugador (intercambia)' : 'Seleccionar ' + emoji}"
+                class="w-8 h-8 rounded-lg text-base flex items-center justify-center transition cursor-pointer ${
+                  isSelected
+                    ? "ring-2 ring-offset-1 scale-110 bg-white shadow-sm"
+                    : isTaken
+                    ? "opacity-45 hover:opacity-80 bg-black/5"
+                    : "hover:scale-110 hover:bg-black/5"
+                }"
+                style="${isSelected ? `ring-color: ${p.color};` : ""}">
+                ${emoji}
+              </button>
+            `;
+          }).join("");
+
+          html += `
+            <div class="themed-card-alt rounded-2xl p-4 border-l-4 space-y-3" style="border-left-color: ${p.color};">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background-color: ${p.color}22; border: 1.5px solid ${p.color};">
+                  ${p.avatar}
+                </div>
+                <div class="flex-1">
+                  <label class="block text-[11px] font-bold uppercase tracking-wider mb-0.5" style="color: var(--text-secondary);">
+                    Participante ${i + 1} · Color identificador
+                  </label>
+                  <input type="text" maxlength="24"
+                    value="${escapeAttr(p.name)}"
+                    oninput="ConfigUI.setPlayerName(${i}, this.value)"
+                    placeholder="Nombre del jugador ${i + 1}"
+                    class="w-full px-3 py-1.5 rounded-lg themed-card font-bold text-sm focus:outline-none">
+                </div>
+                <span class="w-4 h-4 rounded-full shrink-0 border border-black/15" style="background-color: ${p.color};"></span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1 pt-1">
+                ${avatarButtons}
+              </div>
+            </div>
+          `;
+        }
+        grid.innerHTML = html;
+      }
+
+      function setMode(mode) {
+        draft.mode = mode === "untimed" ? "untimed" : "timed";
+        renderModeSelection();
+      }
+
+      function renderModeSelection() {
+        const radios = document.querySelectorAll('input[name="gameMode"]');
+        radios.forEach(r => {
+          r.checked = r.value === draft.mode;
+        });
+
+        const timeSelect = document.getElementById("cfg-time-limit");
+        if (timeSelect) {
+          timeSelect.value = String(draft.timeLimit);
+          timeSelect.disabled = draft.mode !== "timed";
+        }
+
+        const timeBox = document.getElementById("time-seconds-box");
+        if (timeBox) {
+          timeBox.style.opacity = draft.mode === "timed" ? "1" : "0.45";
+        }
+
+        const timedCard = document.getElementById("mode-card-timed");
+        const untimedCard = document.getElementById("mode-card-untimed");
+        if (timedCard) timedCard.style.borderColor = draft.mode === "timed" ? "var(--accent-primary)" : "var(--border-color)";
+        if (untimedCard) untimedCard.style.borderColor = draft.mode === "untimed" ? "var(--accent-primary)" : "var(--border-color)";
+      }
+
+      function renderQuestionsDropdown() {
+        const maxPerPlayer = ConfigManager.getMaxQuestionsPerPlayer(draft.playerCount);
+        if (draft.questionsPerPlayer > maxPerPlayer) {
+          draft.questionsPerPlayer = maxPerPlayer;
+        }
+        if (draft.questionsPerPlayer < 1) {
+          draft.questionsPerPlayer = 1;
+        }
+
+        const sel = document.getElementById("cfg-questions-per-player");
+        if (!sel) return;
+
+        let optionsHtml = "";
+        for (let q = 1; q <= maxPerPlayer; q++) {
+          const totalNeeded = q * draft.playerCount;
+          optionsHtml += `<option value="${q}" ${q === draft.questionsPerPlayer ? "selected" : ""}>${q} ${q === 1 ? "pregunta" : "preguntas"} por jugador (Total: ${totalNeeded} / 35)</option>`;
+        }
+        sel.innerHTML = optionsHtml;
+        updateQuestionsSummary();
+      }
+
+      function updateQuestionsSummary() {
+        const sel = document.getElementById("cfg-questions-per-player");
+        if (sel) {
+          draft.questionsPerPlayer = parseInt(sel.value, 10) || 1;
+        }
+        const totalNeeded = draft.questionsPerPlayer * draft.playerCount;
+        const maxPerPlayer = ConfigManager.getMaxQuestionsPerPlayer(draft.playerCount);
+        const maxPoints = draft.questionsPerPlayer * 100;
+        const goalPoints = Math.ceil(maxPoints * 0.8);
+
+        const box = document.getElementById("cfg-questions-calc-box");
+        if (box) {
+          box.innerHTML = `
+            <div><strong>Máximo permitido por jugador:</strong> ${maxPerPlayer} (entero de 35 / ${draft.playerCount}, tope 20)</div>
+            <div><strong>Total de preguntas en partida:</strong> ${totalNeeded} de 35 disponibles</div>
+            <div><strong>Puntaje máximo / Meta (80%):</strong> ${maxPoints} pts / <strong>${goalPoints} pts</strong></div>
+          `;
+        }
+      }
+
+      function saveConfig() {
+        const timeSelect = document.getElementById("cfg-time-limit");
+        if (timeSelect) {
+          draft.timeLimit = [15, 30, 45, 60].includes(Number(timeSelect.value)) ? Number(timeSelect.value) : 30;
+        }
+        const qSelect = document.getElementById("cfg-questions-per-player");
+        if (qSelect) {
+          draft.questionsPerPlayer = parseInt(qSelect.value, 10) || 1;
+        }
+
+        // Normalizar nombres vacíos
+        for (let i = 0; i < 10; i++) {
+          const cleanName = (draft.players[i].name || "").trim();
+          draft.players[i].name = cleanName || `Jugador ${i + 1}`;
+        }
+
+        const totalNeeded = draft.questionsPerPlayer * draft.playerCount;
+        if (totalNeeded > QUESTIONS_BANK.length || draft.playerCount < 1 || draft.playerCount > 10) {
+          Swal.fire({
+            icon: "error",
+            title: "Configuración inválida",
+            text: "La partida no puede superar las 35 preguntas disponibles en el banco oficial."
+          });
+          return;
+        }
+
+        ensureUniqueAvatarsAmongActivePlayers();
+        ConfigManager.set(draft);
+        AudioEngine.updateSoundUI();
+        GameApp.refreshHomeSummary();
+
+        Swal.fire({
+          icon: "success",
+          title: "¡Configuración guardada!",
+          text: "Los cambios se han aplicado correctamente.",
+          timer: 1400,
+          showConfirmButton: false
+        }).then(() => {
+          GameApp.showScreen("home");
+        });
+      }
+
+      function cancelAndReturn() {
+        const saved = ConfigManager.get();
+        ConfigManager.applyTheme(saved.theme);
+        GameApp.showScreen("home");
+      }
+
+      return {
+        open,
+        selectTheme,
+        toggleMusicMaster,
+        selectMusicTrack,
+        onPlayerCountChange,
+        setPlayerName,
+        setPlayerAvatar,
+        setMode,
+        updateQuestionsSummary,
+        saveConfig,
+        cancelAndReturn
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * 6. MOTOR DE SELECCIÓN Y DISTRIBUCIÓN EQUITATIVA DE PREGUNTAS
+     * =========================================================================
+     */
+    const QuestionDistributor = (() => {
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      /**
+       * Selecciona `totalNeeded` preguntas sin repetir, procurando equilibrio
+       * entre las 4 secciones cuando se selecciona una cantidad limitada,
+       * y manteniendo la estructura original intacta.
+       */
+      function buildGameDeck(totalNeeded) {
+        const safeTotal = Math.max(1, Math.min(QUESTIONS_BANK.length, totalNeeded));
+
+        const secBuckets = [
+          shuffleArray(QUESTIONS_BANK.filter(q => q.id >= 1 && q.id <= 10)),
+          shuffleArray(QUESTIONS_BANK.filter(q => q.id >= 11 && q.id <= 20)),
+          shuffleArray(QUESTIONS_BANK.filter(q => q.id >= 21 && q.id <= 30)),
+          shuffleArray(QUESTIONS_BANK.filter(q => q.id >= 31 && q.id <= 35))
+        ];
+
+        const selected = [];
+        let bucketIdx = 0;
+
+        while (selected.length < safeTotal) {
+          let pickedInCycle = false;
+          for (let k = 0; k < secBuckets.length && selected.length < safeTotal; k++) {
+            const targetBucket = secBuckets[(bucketIdx + k) % secBuckets.length];
+            if (targetBucket.length > 0) {
+              selected.push(targetBucket.pop());
+              pickedInCycle = true;
+            }
+          }
+          bucketIdx = (bucketIdx + 1) % secBuckets.length;
+          if (!pickedInCycle) break;
+        }
+
+        // Mezclar aleatoriamente la secuencia final de la partida
+        return shuffleArray(selected);
+      }
+
+      function getUnusedQuestions(usedIds) {
+        const usedSet = new Set(usedIds || []);
+        return shuffleArray(QUESTIONS_BANK.filter(q => !usedSet.has(q.id)));
+      }
+
+      return {
+        buildGameDeck,
+        getUnusedQuestions
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * 7. CONTROLADOR PRINCIPAL DEL VIDEOJUEGO
+     * =========================================================================
+     */
+    const GameApp = (() => {
+      let state = null;
+      let timerInterval = null;
+      let isAnsweringLocked = false;
+      let isPaused = false;
+      let currentQuestionObj = null;
+
+      function init() {
+        renderLinguisticBackground();
+        ConfigManager.loadFromStorage();
+        refreshHomeSummary();
+        checkSavedGameBanner();
+        AudioEngine.updateSoundUI();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderLinguisticBackground() {
+        const container = document.getElementById("linguistic-bg");
+        if (!container) return;
+        const symbols = [
+          "¿?", "¡!", "§", "¶", "«»", "Aa", "Nn", "Vv", "Adj", "Adv",
+          "Prep", "Conj", "Interj", "Det", "Pron", "Suj", "Pred", "¶", "¿?", "¡!"
+        ];
+        let html = "";
+        for (let i = 0; i < 22; i++) {
+          const sym = symbols[i % symbols.length];
+          const top = ((i * 19) % 92) + 2;
+          const left = ((i * 29 + 7) % 92) + 2;
+          const size = 24 + (i % 4) * 14;
+          const rot = ((i % 5) - 2) * 12;
+          const delay = (i % 7) * -1.8;
+          html += `
+            <span class="glyph-float" style="top:${top}%; left:${left}%; font-size:${size}px; --rot:${rot}deg; animation-delay:${delay}s;">
+              ${escapeHtml(sym)}
+            </span>
+          `;
+        }
+        container.innerHTML = html;
+      }
+
+      function showScreen(screenName) {
+        ["home", "config", "credits", "game", "victory"].forEach(name => {
+          const el = document.getElementById(`screen-${name}`);
+          if (!el) return;
+          if (name === screenName) {
+            el.classList.remove("hidden");
+            el.classList.remove("screen-enter");
+            void el.offsetWidth;
+            el.classList.add("screen-enter");
+          } else {
+            el.classList.add("hidden");
+          }
+        });
+
+        if (screenName === "config") {
+          ConfigUI.open();
+        } else if (screenName === "home") {
+          refreshHomeSummary();
+          checkSavedGameBanner();
+          if (!isPaused) {
+            AudioEngine.playMusic("bg");
+          }
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function refreshHomeSummary() {
+        const cfg = ConfigManager.get();
+        const themeNames = {
+          academico: "Académico moderno",
+          creativo: "Creativo y juvenil",
+          minimalista: "Minimalista"
+        };
+        const box = document.getElementById("home-config-summary");
+        if (!box) return;
+
+        const totalQ = cfg.questionsPerPlayer * cfg.playerCount;
+        box.innerHTML = `
+          <div class="themed-card-alt p-3 rounded-2xl">
+            <div class="text-[11px] font-bold uppercase opacity-70">Tema visual</div>
+            <div class="font-display font-bold text-sm sm:text-base truncate">${themeNames[cfg.theme]}</div>
+          </div>
+          <div class="themed-card-alt p-3 rounded-2xl">
+            <div class="text-[11px] font-bold uppercase opacity-70">Jugadores</div>
+            <div class="font-display font-bold text-sm sm:text-base">${cfg.playerCount} ${cfg.playerCount === 1 ? "participante" : "participantes"}</div>
+          </div>
+          <div class="themed-card-alt p-3 rounded-2xl">
+            <div class="text-[11px] font-bold uppercase opacity-70">Preguntas</div>
+            <div class="font-display font-bold text-sm sm:text-base">${cfg.questionsPerPlayer}/jugador (${totalQ})</div>
+          </div>
+          <div class="themed-card-alt p-3 rounded-2xl">
+            <div class="text-[11px] font-bold uppercase opacity-70">Modalidad</div>
+            <div class="font-display font-bold text-sm sm:text-base">${cfg.mode === "timed" ? `Con tiempo (${cfg.timeLimit}s)` : "Sin tiempo"}</div>
+          </div>
+        `;
+      }
+
+      function checkSavedGameBanner() {
+        const container = document.getElementById("resume-banner-container");
+        if (!container) return;
+
+        const saved = readSavedGame();
+        if (saved && !saved.finished) {
+          container.innerHTML = `
+            <button onclick="GameApp.resumeSavedGame()" class="btn-secondary-theme px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer shadow">
+              <i data-lucide="play-circle" class="w-4 h-4"></i>
+              <span>Continuar partida guardada (Ronda ${saved.round}, Pregunta ${saved.questionIndex + 1}/${saved.deck.length})</span>
+            </button>
+          `;
+        } else {
+          container.innerHTML = "";
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function readSavedGame() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.GAME_STATE);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.deck) || parsed.deck.length === 0) return null;
+          return parsed;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveGameState() {
+        if (!state) return;
+        try {
+          localStorage.setItem(STORAGE_KEYS.GAME_STATE, JSON.stringify(state));
+        } catch (err) {
+          console.warn("Error guardando partida:", err);
+        }
+      }
+
+      function clearSavedGame() {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.GAME_STATE);
+        } catch (err) {
+          console.warn("Error limpiando partida guardada:", err);
+        }
+      }
+
+      function startNewGame(customCfg = null) {
+        const cfg = customCfg ? ConfigManager.set(customCfg) : ConfigManager.get();
+        const totalNeeded = cfg.questionsPerPlayer * cfg.playerCount;
+
+        if (totalNeeded > QUESTIONS_BANK.length) {
+          Swal.fire({
+            icon: "warning",
+            title: "Límite del banco excedido",
+            text: "Ajusta la cantidad de preguntas por jugador para no superar las 35 preguntas disponibles."
+          });
+          return;
+        }
+
+        const deck = QuestionDistributor.buildGameDeck(totalNeeded);
+        const players = [];
+        const usedAvatars = new Set();
+
+        for (let i = 0; i < cfg.playerCount; i++) {
+          const base = cfg.players[i] || DEFAULT_CONFIG.players[i];
+          let av = base.avatar;
+          if (!av || usedAvatars.has(av)) {
+            av = AVATAR_POOL.find(x => !usedAvatars.has(x)) || AVATAR_POOL[i % AVATAR_POOL.length];
+          }
+          usedAvatars.add(av);
+
+          players.push({
+            id: i,
+            name: (base.name || "").trim() || `Jugador ${i + 1}`,
+            avatar: av,
+            color: base.color || PLAYER_COLORS[i % PLAYER_COLORS.length],
+            score: 0,
+            answeredCount: 0,
+            answeredQuestionIds: []
+          });
+        }
+
+        const maxPointsPerPlayer = cfg.questionsPerPlayer * 100;
+        const winGoalPoints = Math.ceil(maxPointsPerPlayer * 0.8);
+
+        state = {
+          config: cfg,
+          players,
+          deck,
+          questionIndex: 0,
+          round: 1,
+          turnInRound: 0, // 0 .. playerCount - 1
+          questionsPerPlayer: cfg.questionsPerPlayer,
+          maxPointsPerPlayer,
+          winGoalPoints,
+          usedQuestionIds: deck.map(q => q.id),
+          isTiebreaker: false,
+          finished: false
+        };
+
+        isPaused = false;
+        isAnsweringLocked = false;
+        saveGameState();
+        showScreen("game");
+        AudioEngine.playMusic("bg");
+        renderCurrentTurn();
+      }
+
+      function resumeSavedGame() {
+        const saved = readSavedGame();
+        if (!saved) {
+          Swal.fire({
+            icon: "info",
+            title: "Sin partida guardada",
+            text: "No se encontró una partida pendiente de recuperación."
+          });
+          checkSavedGameBanner();
+          return;
+        }
+        state = saved;
+        ConfigManager.applyTheme(state.config.theme);
+        isPaused = false;
+        isAnsweringLocked = false;
+        showScreen("game");
+        AudioEngine.playMusic("bg");
+        renderCurrentTurn();
+      }
+
+      function getActivePlayer() {
+        if (!state || !state.players || state.players.length === 0) return null;
+        const idx = state.turnInRound % state.players.length;
+        return state.players[idx];
+      }
+
+      function renderCurrentTurn() {
+        if (!state || state.finished) return;
+
+        stopTimer();
+        isAnsweringLocked = false;
+
+        if (state.questionIndex >= state.deck.length) {
+          finishGame("completed");
+          return;
+        }
+
+        currentQuestionObj = state.deck[state.questionIndex];
+        const activePlayer = getActivePlayer();
+
+        // Encabezado
+        const roundEl = document.getElementById("hdr-round");
+        const qNumEl = document.getElementById("hdr-question-num");
+        if (roundEl) {
+          roundEl.textContent = state.isTiebreaker ? `Desempate · Ronda ${state.round}` : `Ronda ${state.round}`;
+        }
+        if (qNumEl) {
+          qNumEl.textContent = `Pregunta ${state.questionIndex + 1} de ${state.deck.length}`;
+        }
+
+        const activeAvEl = document.getElementById("hdr-active-avatar");
+        const activeNameEl = document.getElementById("hdr-active-name");
+        const activeBox = document.getElementById("hdr-active-player");
+        if (activeAvEl) activeAvEl.textContent = activePlayer.avatar;
+        if (activeNameEl) activeNameEl.textContent = activePlayer.name;
+        if (activeBox) activeBox.style.borderColor = activePlayer.color;
+
+        // Panel de jugadores
+        renderPlayersPanel(activePlayer.id);
+
+        // Barra de progreso general e individual
+        renderProgressSection();
+
+        // Tarjeta de pregunta
+        const qIdBadge = document.getElementById("q-original-id");
+        const qSecBadge = document.getElementById("q-section-badge");
+        const qMetaGoal = document.getElementById("q-meta-goal");
+        const qText = document.getElementById("q-text");
+        const qContainer = document.getElementById("q-text-container");
+
+        if (qIdBadge) qIdBadge.textContent = `Reactivo #${currentQuestionObj.id}`;
+        if (qSecBadge) qSecBadge.textContent = currentQuestionObj.seccion;
+        if (qMetaGoal) {
+          qMetaGoal.textContent = state.isTiebreaker
+            ? "Ronda de desempate · +100 pts por acierto"
+            : `Meta de victoria (80%): ${state.winGoalPoints} pts (Máx: ${state.maxPointsPerPlayer} pts)`;
+        }
+
+        if (qContainer) {
+          qContainer.style.opacity = "0";
+          qContainer.style.transform = "translateY(8px)";
+          setTimeout(() => {
+            if (qText) qText.textContent = currentQuestionObj.pregunta;
+            qContainer.style.opacity = "1";
+            qContainer.style.transform = "translateY(0)";
+          }, 90);
+        } else if (qText) {
+          qText.textContent = currentQuestionObj.pregunta;
+        }
+
+        // Opciones A, B, C, D
+        renderOptions(currentQuestionObj);
+
+        // Cronómetro si aplica
+        const timerBox = document.getElementById("hdr-timer-box");
+        if (state.config.mode === "timed") {
+          if (timerBox) {
+            timerBox.classList.remove("hidden");
+            timerBox.classList.add("flex");
+          }
+          startTimer(state.config.timeLimit);
+        } else {
+          if (timerBox) {
+            timerBox.classList.add("hidden");
+            timerBox.classList.remove("flex");
+          }
+        }
+
+        saveGameState();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderPlayersPanel(activeId) {
+        const panel = document.getElementById("players-panel");
+        if (!panel || !state) return;
+
+        panel.innerHTML = state.players.map(p => {
+          const isActive = p.id === activeId;
+          return `
+            <div class="themed-card rounded-2xl p-3.5 relative transition-all duration-300 ${isActive ? "player-active-card" : "opacity-90"}"
+              style="border-top: 4px solid ${p.color};">
+              ${isActive ? `
+                <span class="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase text-white shadow"
+                  style="background-color: ${p.color};">
+                  Turno activo
+                </span>
+              ` : ""}
+              <div class="flex items-center gap-2.5 mb-2">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-2xl shrink-0"
+                  style="background-color: ${p.color}20; border: 1.5px solid ${p.color};">
+                  ${p.avatar}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="font-display font-bold text-sm truncate">${escapeHtml(p.name)}</div>
+                  <div class="text-[11px] font-semibold" style="color: var(--text-secondary);">
+                    Respondidas: <strong>${p.answeredCount}</strong>${state.isTiebreaker ? "" : `/${state.questionsPerPlayer}`}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-baseline justify-between pt-1 border-t" style="border-color: var(--border-color);">
+                <span class="text-[11px] font-bold uppercase opacity-70">Puntos</span>
+                <span class="font-display font-bold text-xl" style="color: ${p.color};">${p.score}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderProgressSection() {
+        if (!state) return;
+        const totalQ = state.deck.length;
+        const answeredTotal = state.players.reduce((acc, p) => acc + p.answeredCount, 0);
+        const pendingTotal = Math.max(0, totalQ - answeredTotal);
+        const pct = totalQ > 0 ? Math.min(100, Math.round((answeredTotal / totalQ) * 100)) : 0;
+
+        const genLabel = document.getElementById("prog-general-label");
+        const ansLabel = document.getElementById("prog-answered-label");
+        const pendLabel = document.getElementById("prog-pending-label");
+        const genBar = document.getElementById("prog-general-bar");
+        const indList = document.getElementById("prog-individual-list");
+
+        if (genLabel) {
+          genLabel.textContent = `Progreso general: ${answeredTotal} / ${totalQ} preguntas (${pct}%)`;
+        }
+        if (ansLabel) ansLabel.textContent = `Respondidas: ${answeredTotal}`;
+        if (pendLabel) pendLabel.textContent = `Pendientes: ${pendingTotal}`;
+        if (genBar) genBar.style.width = `${pct}%`;
+
+        if (indList) {
+          indList.innerHTML = state.players.map(p => {
+            const denom = state.isTiebreaker ? "desempate" : `${state.questionsPerPlayer} preguntas`;
+            return `
+              <span class="px-3 py-1 rounded-full themed-card-alt font-semibold flex items-center gap-1.5 border" style="border-color: ${p.color}66;">
+                <span>${p.avatar}</span>
+                <span>${escapeHtml(p.name)}:</span>
+                <strong>${p.answeredCount}/${denom}</strong>
+              </span>
+            `;
+          }).join("");
+        }
+      }
+
+      function renderOptions(qObj) {
+        const grid = document.getElementById("q-options-grid");
+        if (!grid) return;
+        const letters = ["A", "B", "C", "D"];
+
+        grid.innerHTML = qObj.opciones.map((optText, idx) => {
+          const letter = letters[idx];
+          return `
+            <button type="button"
+              id="opt-btn-${letter}"
+              onclick="GameApp.handleAnswer('${letter}')"
+              class="option-btn rounded-2xl p-4 sm:p-5 text-left flex items-center gap-3.5 sm:gap-4 cursor-pointer select-none min-h-[68px]">
+              <span class="w-10 h-10 rounded-xl font-display font-bold text-lg flex items-center justify-center shrink-0 theme-badge">
+                ${letter}
+              </span>
+              <span class="text-sm sm:text-base font-semibold leading-snug flex-1">${escapeHtml(optText)}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function startTimer(seconds) {
+        stopTimer();
+        let remaining = seconds;
+        updateTimerBadge(remaining);
+
+        timerInterval = setInterval(() => {
+          if (isPaused || isAnsweringLocked) return;
+          remaining -= 1;
+          updateTimerBadge(Math.max(0, remaining));
+          if (remaining <= 0) {
+            stopTimer();
+            handleTimeout();
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function updateTimerBadge(sec) {
+        const valEl = document.getElementById("hdr-timer-val");
+        const boxEl = document.getElementById("hdr-timer-box");
+        if (valEl) valEl.textContent = `${sec}s`;
+        if (boxEl) {
+          if (sec <= 5) {
+            boxEl.className = "flex items-center gap-2 px-3.5 py-2 rounded-2xl font-display font-bold text-base sm:text-lg bg-red-600 text-white animate-pulse";
+          } else {
+            boxEl.className = "flex items-center gap-2 px-3.5 py-2 rounded-2xl font-display font-bold text-base sm:text-lg bg-amber-100 text-amber-900 border border-amber-300";
+          }
+        }
+      }
+
+      function disableAllOptionButtons() {
+        document.querySelectorAll("#q-options-grid .option-btn").forEach(btn => {
+          btn.disabled = true;
+          btn.classList.add("cursor-default");
+        });
+      }
+
+      function handleAnswer(chosenLetter) {
+        if (isAnsweringLocked || isPaused || !state || !currentQuestionObj) return;
+        isAnsweringLocked = true;
+        stopTimer();
+        disableAllOptionButtons();
+
+        const activePlayer = getActivePlayer();
+        const letters = ["A", "B", "C", "D"];
+        const chosenIdx = letters.indexOf(chosenLetter);
+        const chosenText = chosenIdx >= 0 ? currentQuestionObj.opciones[chosenIdx] : "";
+        const isCorrect = chosenLetter === currentQuestionObj.respuestaCorrecta;
+
+        // Resaltar visualmente en la tarjeta de opciones
+        const chosenBtn = document.getElementById(`opt-btn-${chosenLetter}`);
+        const correctBtn = document.getElementById(`opt-btn-${currentQuestionObj.respuestaCorrecta}`);
+
+        if (chosenBtn) chosenBtn.classList.add("selected");
+
+        if (isCorrect) {
+          if (correctBtn) correctBtn.classList.add("correct-highlight");
+          activePlayer.score = Math.max(0, activePlayer.score + 100);
+          AudioEngine.playCorrectEffect();
+          launchCelebrationConfetti();
+        } else {
+          if (chosenBtn) chosenBtn.classList.add("wrong-highlight");
+          if (correctBtn) correctBtn.classList.add("correct-highlight");
+          AudioEngine.playWrongEffect();
+        }
+
+        activePlayer.answeredCount += 1;
+        activePlayer.answeredQuestionIds.push(currentQuestionObj.id);
+
+        renderPlayersPanel(activePlayer.id);
+        renderProgressSection();
+        saveGameState();
+
+        openFeedbackModal({
+          outcome: isCorrect ? "correct" : "incorrect",
+          chosenLetter,
+          chosenText,
+          pointsEarned: isCorrect ? 100 : 0,
+          question: currentQuestionObj
+        });
+      }
+
+      function handleTimeout() {
+        if (isAnsweringLocked || isPaused || !state || !currentQuestionObj) return;
+        isAnsweringLocked = true;
+        disableAllOptionButtons();
+
+        const activePlayer = getActivePlayer();
+        const correctBtn = document.getElementById(`opt-btn-${currentQuestionObj.respuestaCorrecta}`);
+        if (correctBtn) correctBtn.classList.add("correct-highlight");
+
+        activePlayer.answeredCount += 1;
+        activePlayer.answeredQuestionIds.push(currentQuestionObj.id);
+
+        AudioEngine.playTimeoutEffect();
+        renderPlayersPanel(activePlayer.id);
+        renderProgressSection();
+        saveGameState();
+
+        openFeedbackModal({
+          outcome: "timeout",
+          chosenLetter: null,
+          chosenText: null,
+          pointsEarned: 0,
+          question: currentQuestionObj
+        });
+      }
+
+      function openFeedbackModal({ outcome, chosenLetter, chosenText, pointsEarned, question }) {
+        const modal = document.getElementById("feedback-modal");
+        const pill = document.getElementById("fb-status-pill");
+        const title = document.getElementById("fb-title");
+        const ptsBadge = document.getElementById("fb-points-badge");
+        const userChoiceRow = document.getElementById("fb-user-choice-row");
+        const userChoiceText = document.getElementById("fb-user-choice-text");
+        const correctText = document.getElementById("fb-correct-text");
+        const justification = document.getElementById("fb-justification");
+
+        if (outcome === "correct") {
+          pill.textContent = "RESPUESTA CORRECTA";
+          pill.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide mb-2 bg-emerald-100 text-emerald-800";
+          title.textContent = "¡EXCELENTE! ¡RESPUESTA CORRECTA!";
+          title.className = "font-display text-2xl sm:text-3xl font-bold leading-tight text-emerald-700";
+          ptsBadge.textContent = "+100 pts";
+          ptsBadge.className = "px-4 py-2 rounded-2xl font-display font-bold text-lg shrink-0 bg-emerald-100 text-emerald-800 border border-emerald-300";
+          userChoiceRow.classList.add("hidden");
+        } else if (outcome === "incorrect") {
+          pill.textContent = "RESPUESTA INCORRECTA";
+          pill.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide mb-2 bg-red-100 text-red-800";
+          title.textContent = "¡BUEN INTENTO!";
+          title.className = "font-display text-2xl sm:text-3xl font-bold leading-tight text-red-700";
+          ptsBadge.textContent = "0 pts";
+          ptsBadge.className = "px-4 py-2 rounded-2xl font-display font-bold text-lg shrink-0 bg-red-100 text-red-800 border border-red-300";
+          userChoiceRow.classList.remove("hidden");
+          userChoiceText.textContent = `${chosenLetter}) ${chosenText}`;
+        } else {
+          pill.textContent = "TIEMPO AGOTADO";
+          pill.className = "inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide mb-2 bg-amber-100 text-amber-900";
+          title.textContent = "¡SE ACABÓ EL TIEMPO!";
+          title.className = "font-display text-2xl sm:text-3xl font-bold leading-tight text-amber-800";
+          ptsBadge.textContent = "0 pts";
+          ptsBadge.className = "px-4 py-2 rounded-2xl font-display font-bold text-lg shrink-0 bg-amber-100 text-amber-900 border border-amber-300";
+          userChoiceRow.classList.add("hidden");
+        }
+
+        correctText.textContent = `${question.respuestaCorrecta}) ${question.respuestaTexto}`;
+        justification.textContent = question.justificacion;
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function continueAfterFeedback() {
+        const modal = document.getElementById("feedback-modal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+
+        if (!state) return;
+
+        const numPlayers = state.players.length;
+        const completedTurnInRound = state.turnInRound + 1;
+        const roundJustFinished = completedTurnInRound >= numPlayers;
+
+        state.questionIndex += 1;
+
+        if (roundJustFinished) {
+          // Evaluar meta del 80% solo al concluir la ronda cuando todos tuvieron las mismas oportunidades
+          if (!state.isTiebreaker) {
+            const reachedGoal = state.players.some(p => p.score >= state.winGoalPoints);
+            if (reachedGoal) {
+              finishGame("goal_reached");
+              return;
+            }
+          }
+
+          if (state.questionIndex >= state.deck.length) {
+            finishGame("completed");
+            return;
+          }
+
+          state.round += 1;
+          state.turnInRound = 0;
+        } else {
+          state.turnInRound = completedTurnInRound;
+        }
+
+        saveGameState();
+        renderCurrentTurn();
+      }
+
+      function finishGame(reason) {
+        if (!state) return;
+        stopTimer();
+
+        // Ordenar jugadores por puntuación descendente
+        const ranked = state.players
+          .slice()
+          .sort((a, b) => b.score - a.score || a.id - b.id);
+
+        const topScore = ranked[0].score;
+        const tiedPlayers = ranked.filter(p => p.score === topScore);
+
+        // Si hay empate y quedan preguntas no utilizadas en el banco de 35, ofrecer o realizar ronda de desempate
+        const unusedQuestions = QuestionDistributor.getUnusedQuestions(state.usedQuestionIds);
+
+        if (tiedPlayers.length > 1 && unusedQuestions.length > 0 && state.round < 6) {
+          const tieNames = tiedPlayers.map(p => `${p.avatar} ${p.name}`).join(" y ");
+          Swal.fire({
+            icon: "info",
+            title: "¡Empate en la cima!",
+            html: `<p><strong>${escapeHtml(tieNames)}</strong> empataron con <strong>${topScore} puntos</strong>.</p>
+                   <p class="mt-2 text-sm">Aún hay <strong>${unusedQuestions.length}</strong> preguntas sin usar en el banco. ¿Deseas jugar una ronda de desempate?</p>`,
+            showCancelButton: true,
+            confirmButtonText: "Ronda de desempate",
+            cancelButtonText: "Ver empate final"
+          }).then(res => {
+            if (res.isConfirmed) {
+              startTiebreakerRound(tiedPlayers, unusedQuestions);
+            } else {
+              showVictoryScreen(ranked, tiedPlayers, reason);
+            }
+          });
+          return;
+        }
+
+        showVictoryScreen(ranked, tiedPlayers, reason);
+      }
+
+      function startTiebreakerRound(tiedPlayers, unusedPool) {
+        // Asignar 1 pregunta adicional por cada jugador empatado (sin exceder el banco)
+        const countNeeded = Math.min(unusedPool.length, tiedPlayers.length);
+        const tieQuestions = unusedPool.slice(0, countNeeded);
+
+        // Reemplazar temporalmente el turno para que respondan los empatados
+        state.players = tiedPlayers.map((tp, idx) => ({
+          ...tp,
+          id: idx
+        }));
+        state.deck = tieQuestions;
+        state.questionIndex = 0;
+        state.round += 1;
+        state.turnInRound = 0;
+        state.isTiebreaker = true;
+        tieQuestions.forEach(q => state.usedQuestionIds.push(q.id));
+
+        saveGameState();
+        renderCurrentTurn();
+      }
+
+      function showVictoryScreen(ranked, tiedPlayers, reason) {
+        state.finished = true;
+        clearSavedGame();
+        checkSavedGameBanner();
+        showScreen("victory");
+
+        const isTie = tiedPlayers.length > 1;
+        const headlineEl = document.getElementById("victory-headline");
+        const badgeEl = document.getElementById("victory-reason-badge");
+        const showcaseEl = document.getElementById("victory-winners-showcase");
+        const tbodyEl = document.getElementById("victory-leaderboard-body");
+
+        if (badgeEl) {
+          badgeEl.textContent = reason === "goal_reached"
+            ? `¡Meta alcanzada (${state.winGoalPoints} pts)!`
+            : "Partida completada";
+        }
+
+        if (headlineEl) {
+          headlineEl.textContent = isTie ? "¡EMPATE DE CAMPEONES!" : "¡TENEMOS UN GANADOR!";
+        }
+
+        if (showcaseEl) {
+          showcaseEl.innerHTML = tiedPlayers.map(winner => `
+            <div class="themed-card-alt rounded-3xl px-7 py-5 border-2 flex flex-col items-center gap-2 min-w-[210px]"
+              style="border-color: ${winner.color}; box-shadow: 0 12px 28px -8px ${winner.color}55;">
+              <div class="text-6xl sm:text-7xl leading-none animate-bounce">${winner.avatar}</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold mt-1">${escapeHtml(winner.name)}</div>
+              <div class="px-4 py-1 rounded-full font-display font-bold text-lg text-white" style="background-color: ${winner.color};">
+                ${winner.score} puntos
+              </div>
+            </div>
+          `).join("");
+        }
+
+        if (tbodyEl) {
+          let currentRank = 1;
+          tbodyEl.innerHTML = ranked.map((p, index) => {
+            if (index > 0 && p.score < ranked[index - 1].score) {
+              currentRank = index + 1;
+            }
+            const medal = currentRank === 1 ? "🥇" : currentRank === 2 ? "🥈" : currentRank === 3 ? "🥉" : `#${currentRank}`;
+            return `
+              <tr class="${currentRank === 1 ? "font-bold bg-black/[0.02]" : ""}">
+                <td class="py-3 px-3 text-base">${medal}</td>
+                <td class="py-3 px-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-xl">${p.avatar}</span>
+                    <span>${escapeHtml(p.name)}</span>
+                  </div>
+                </td>
+                <td class="py-3 px-3 text-center">${p.answeredCount}</td>
+                <td class="py-3 px-3 text-right font-display font-bold text-lg" style="color: ${p.color};">${p.score} pts</td>
+              </tr>
+            `;
+          }).join("");
+        }
+
+        AudioEngine.playMusic("victory");
+        launchCelebrationConfetti(true);
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function launchCelebrationConfetti(grand = false) {
+        if (typeof confetti !== "function") return;
+        if (grand) {
+          confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
+          setTimeout(() => {
+            confetti({ particleCount: 60, angle: 60, spread: 55, origin: { x: 0.1 } });
+            confetti({ particleCount: 60, angle: 120, spread: 55, origin: { x: 0.9 } });
+          }, 280);
+        } else {
+          confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+        }
+      }
+
+      function togglePause() {
+        if (isPaused) {
+          resumeGame();
+        } else {
+          isPaused = true;
+          const modal = document.getElementById("pause-modal");
+          if (modal) {
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+          }
+          AudioEngine.pauseMusic();
+          const pIcon = document.getElementById("hdr-pause-icon");
+          const pLabel = document.getElementById("hdr-pause-label");
+          if (pIcon) pIcon.setAttribute("data-lucide", "play");
+          if (pLabel) pLabel.textContent = "Reanudar";
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+
+      function resumeGame() {
+        isPaused = false;
+        const modal = document.getElementById("pause-modal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+        const pIcon = document.getElementById("hdr-pause-icon");
+        const pLabel = document.getElementById("hdr-pause-label");
+        if (pIcon) pIcon.setAttribute("data-lucide", "pause");
+        if (pLabel) pLabel.textContent = "Pausar";
+        AudioEngine.playMusic("bg");
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function confirmQuitGame() {
+        Swal.fire({
+          icon: "warning",
+          title: "¿Abandonar partida?",
+          text: "Si sales ahora, tu partida guardada permanecerá disponible para continuarla después.",
+          showCancelButton: true,
+          confirmButtonText: "Sí, volver al menú",
+          cancelButtonText: "Seguir jugando"
+        }).then(res => {
+          if (res.isConfirmed) {
+            isPaused = false;
+            const pModal = document.getElementById("pause-modal");
+            if (pModal) {
+              pModal.classList.add("hidden");
+              pModal.classList.remove("flex");
+            }
+            stopTimer();
+            showScreen("home");
+          }
+        });
+      }
+
+      function playAgainChoice() {
+        Swal.fire({
+          title: "Volver a jugar",
+          text: "¿Deseas conservar la configuración actual o modificarla antes de iniciar?",
+          icon: "question",
+          showCancelButton: true,
+          confirmButtonText: "Conservar configuración",
+          cancelButtonText: "Modificar configuración"
+        }).then(res => {
+          if (res.isConfirmed) {
+            startNewGame();
+          } else if (res.dismiss === Swal.DismissReason.cancel) {
+            showScreen("config");
+          }
+        });
+      }
+
+      function returnToMainMenuFromVictory() {
+        showScreen("home");
+      }
+
+      return {
+        init,
+        showScreen,
+        refreshHomeSummary,
+        startNewGame,
+        resumeSavedGame,
+        handleAnswer,
+        continueAfterFeedback,
+        togglePause,
+        resumeGame,
+        confirmQuitGame,
+        playAgainChoice,
+        returnToMainMenuFromVictory
+      };
+    })();
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      GameApp.init();
+    });
+  </script>
+</body>
+</html>
